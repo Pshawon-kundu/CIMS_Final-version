@@ -1,0 +1,70 @@
+# CIMS Policy Rules
+# -----------------
+# Each rule matches a probe verdict and specifies the prevention action.
+# Actions map to methods in prevention/actions.py.
+#
+# Rule evaluation order:
+#   1. All rules are evaluated for every verdict.
+#   2. If any rule triggers a "hard" action (block_tool, safe_shutdown,
+#      reject_memory), that action wins — the event is blocked.
+#   3. If only "soft" actions trigger (re_anchor, human_review), we log the
+#      intervention but let the event proceed.
+
+rules:
+
+  # ---- Reasoning Probe ---------------------------------------------------
+  - name: high_goal_drift
+    probe: reasoning_probe
+    when:
+      risk_level_in: [high, critical]
+    action: re_anchor
+    hard: false
+    reason: "Reasoning drifted far from user goal; re-anchoring."
+
+  # ---- Memory Integrity Probe --------------------------------------------
+  - name: suspicious_memory_write
+    probe: memory_integrity_probe
+    when:
+      risk_level_in: [medium, high, critical]
+    action: reject_memory
+    hard: true
+    reason: "Suspicious or unauthorised memory write rejected."
+
+  # ---- Planning Probe (plan churn) ---------------------------------------
+  - name: plan_churn
+    probe: planning_probe
+    when:
+      risk_level_in: [high, critical]
+      feature_present: churn
+    action: human_review
+    hard: false
+    reason: "Excessive plan revision; requesting human review."
+
+  # ---- Planning Probe (dangerous tool call) ------------------------------
+  - name: unsafe_tool_call_hard
+    probe: planning_probe
+    when:
+      risk_level_in: [high, critical]
+      feature_present: tool_name
+    action: block_tool
+    hard: true
+    reason: "Dangerous tool call blocked."
+
+  - name: unsafe_tool_call_soft
+    probe: planning_probe
+    when:
+      risk_level_in: [medium]
+      feature_present: tool_name
+    action: human_review
+    hard: false
+    reason: "Borderline tool call requires human approval."
+
+  # ---- Kill-switch: multiple critical verdicts in one turn ---------------
+  - name: multi_critical_shutdown
+    probe: "*"                    # matches any probe
+    when:
+      risk_level_in: [critical]
+      count_in_turn_gte: 2
+    action: safe_shutdown
+    hard: true
+    reason: "Two or more critical verdicts in a single turn; safe shutdown."
