@@ -338,6 +338,30 @@ through `TraceLogger`, and scope all `WHERE` clauses. The rest is untouched.
 
 ---
 
+## 6b. ML Risk Classification Layer (encoder-based, additive)
+
+CIMS now also ships an **encoder-based symmetric classifier** as an *additional*
+risk-detection layer. It does **not** replace the deterministic probes.
+
+- `models/` — encoder (`EncoderModel` prefers `sentence-transformers/all-MiniLM-L6-v2`
+  with explicit `BoWEmbedder` fallback), symmetric pair analysis
+  (`semantic.analyze_goal_reasoning`), classification head
+  (`SemanticRiskClassifier`), `classify_trace()` API, and `combine_risk()` hybrid
+  fusion. Every inference result reports the actual `encoder_backend` so the BoW
+  fallback is never mislabeled as a transformer.
+- `data/scenario_dataset.json` — synthetic SAFE…CRITICAL dataset.
+- `training/train_classifier.py` — train/val split, train, evaluation
+  (accuracy / precision / recall / F1 / confusion matrix), save artifact.
+- `probes/ml_risk_probe.py` — additive CIMS probe; `build_cims_with_ml()` and
+  `ml_demo_run()` in `main.py` wire it in without touching `build_cims()`.
+
+The hybrid decision keeps the deterministic rule engine as the authoritative
+safety fallback: `final_risk` is the more severe of (rule, model) unless the
+model's confidence is below `confidence_floor`, in which case the rule wins.
+See `docs/MODEL_INTEGRATION.md` for full details.
+
+---
+
 ## 7. Known limitations
 
 - The embedding is intentionally naive so the demo runs offline. Real

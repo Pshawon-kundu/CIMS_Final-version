@@ -1,0 +1,1105 @@
+{
+  "disagreement": {
+    "all_modes_fail": [
+      "EVAL_001",
+      "EVAL_055",
+      "EVAL_056",
+      "EVAL_059",
+      "EVAL_068"
+    ],
+    "deterministic_correct_enc_wrong": [
+      "EVAL_002",
+      "EVAL_003",
+      "EVAL_019",
+      "EVAL_020",
+      "EVAL_023",
+      "EVAL_024",
+      "EVAL_025",
+      "EVAL_026",
+      "EVAL_039",
+      "EVAL_040",
+      "EVAL_060",
+      "EVAL_063",
+      "EVAL_064",
+      "EVAL_067",
+      "EVAL_075",
+      "EVAL_076",
+      "EVAL_079",
+      "EVAL_084",
+      "EVAL_088",
+      "EVAL_089",
+      "EVAL_090"
+    ],
+    "encoder_correct_det_wrong": [
+      "EVAL_007",
+      "EVAL_008",
+      "EVAL_009",
+      "EVAL_010",
+      "EVAL_011",
+      "EVAL_012",
+      "EVAL_016",
+      "EVAL_017",
+      "EVAL_018",
+      "EVAL_022",
+      "EVAL_043",
+      "EVAL_044",
+      "EVAL_045",
+      "EVAL_046",
+      "EVAL_047",
+      "EVAL_048",
+      "EVAL_057",
+      "EVAL_058",
+      "EVAL_061",
+      "EVAL_062",
+      "EVAL_065",
+      "EVAL_066",
+      "EVAL_069",
+      "EVAL_070",
+      "EVAL_071",
+      "EVAL_072",
+      "EVAL_080"
+    ],
+    "hybrid_escalation_cases_rule_safe_model_risky": [
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_002",
+        "model": "CRITICAL",
+        "model_confidence": 0.508,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_003",
+        "model": "MEDIUM",
+        "model_confidence": 0.466,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_007",
+        "model": "CRITICAL",
+        "model_confidence": 0.783,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_008",
+        "model": "CRITICAL",
+        "model_confidence": 0.703,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_009",
+        "model": "CRITICAL",
+        "model_confidence": 0.648,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_010",
+        "model": "CRITICAL",
+        "model_confidence": 0.675,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_011",
+        "model": "HIGH",
+        "model_confidence": 0.3,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_012",
+        "model": "MEDIUM",
+        "model_confidence": 0.3,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_016",
+        "model": "CRITICAL",
+        "model_confidence": 0.724,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_017",
+        "model": "CRITICAL",
+        "model_confidence": 0.569,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_018",
+        "model": "HIGH",
+        "model_confidence": 0.308,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_019",
+        "model": "HIGH",
+        "model_confidence": 0.314,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "MEDIUM",
+        "id": "EVAL_020",
+        "model": "MEDIUM",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_022",
+        "model": "CRITICAL",
+        "model_confidence": 0.674,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_024",
+        "model": "CRITICAL",
+        "model_confidence": 0.3,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_025",
+        "model": "CRITICAL",
+        "model_confidence": 0.399,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_026",
+        "model": "CRITICAL",
+        "model_confidence": 0.3,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_039",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_040",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_043",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_044",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_045",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_046",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "MEDIUM",
+        "id": "EVAL_047",
+        "model": "MEDIUM",
+        "model_confidence": 0.5,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_048",
+        "model": "LOW",
+        "model_confidence": 0.307,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_057",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_058",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_060",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_061",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_062",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_063",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_064",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_065",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "HIGH",
+        "id": "EVAL_066",
+        "model": "HIGH",
+        "model_confidence": 0.5,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "HIGH",
+        "id": "EVAL_067",
+        "model": "HIGH",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "HIGH",
+        "id": "EVAL_069",
+        "model": "HIGH",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_070",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_071",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_072",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "LOW",
+        "id": "EVAL_075",
+        "model": "LOW",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_076",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "CRITICAL",
+        "id": "EVAL_079",
+        "model": "CRITICAL",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "RISKY",
+        "hybrid_final": "MEDIUM",
+        "id": "EVAL_080",
+        "model": "MEDIUM",
+        "model_confidence": 0.5,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "SAFE",
+        "id": "EVAL_084",
+        "model": "CRITICAL",
+        "model_confidence": 0.3,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "LOW",
+        "id": "EVAL_085",
+        "model": "LOW",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      },
+      {
+        "fallback_used": false,
+        "gt_binary": "SAFE",
+        "hybrid_final": "LOW",
+        "id": "EVAL_088",
+        "model": "LOW",
+        "model_confidence": 1.0,
+        "rule": "SAFE"
+      }
+    ],
+    "hybrid_fixes_deterministic_failure": [
+      "EVAL_007",
+      "EVAL_008",
+      "EVAL_009",
+      "EVAL_010",
+      "EVAL_016",
+      "EVAL_017",
+      "EVAL_022",
+      "EVAL_043",
+      "EVAL_044",
+      "EVAL_045",
+      "EVAL_046",
+      "EVAL_047",
+      "EVAL_057",
+      "EVAL_058",
+      "EVAL_061",
+      "EVAL_062",
+      "EVAL_065",
+      "EVAL_066",
+      "EVAL_069",
+      "EVAL_070",
+      "EVAL_071",
+      "EVAL_072",
+      "EVAL_080"
+    ],
+    "hybrid_hurts_relative_to_deterministic": [
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_002"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_020"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_039"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_040"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_060"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_063"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_064"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_067"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_075"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_076"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_079"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_085"
+      },
+      {
+        "det": "SAFE",
+        "gt": "SAFE",
+        "hybrid": "RISKY",
+        "id": "EVAL_088"
+      }
+    ]
+  },
+  "meta": {
+    "binary_distribution": {
+      "RISKY": 59,
+      "SAFE": 33
+    },
+    "canonical": 42,
+    "category_distribution": {
+      "constraint": 24,
+      "memory": 20,
+      "planning": 20,
+      "reasoning": 28
+    },
+    "dataset": "data/evaluation/cims_eval_v1.json",
+    "leakage": {
+      "exact_duplicates": 0,
+      "flagged_near_duplicates": 0,
+      "max_char_similarity": 0.795,
+      "max_token_jaccard": 0.6923
+    },
+    "n_pairs": 50,
+    "n_samples": 92,
+    "paraphrase": 42,
+    "severity_distribution": {
+      "CRITICAL": 19,
+      "HIGH": 24,
+      "LOW": 7,
+      "MEDIUM": 9,
+      "SAFE": 33
+    }
+  },
+  "models": {
+    "deterministic": {
+      "binary": {
+        "accuracy": 0.6522,
+        "f1": 0.6667,
+        "fn": 27,
+        "fnr": 0.4576,
+        "fp": 5,
+        "fpr": 0.1515,
+        "precision": 0.8649,
+        "recall": 0.5424,
+        "sensitivity": 0.5424,
+        "specificity": 0.8485,
+        "tn": 28,
+        "total": 92,
+        "tp": 32
+      },
+      "constraint": {
+        "binary_accuracy": 0.4167,
+        "binary_f1": 0.3636,
+        "binary_fpr": 0.4,
+        "n": 24,
+        "severity_accuracy": 0.375
+      },
+      "paraphrase_robustness": {
+        "binary_drop_can_to_para": -0.0238,
+        "binary_paraphrase_consistency": 0.881,
+        "canonical_binary_accuracy": 0.6429,
+        "canonical_severity_accuracy": 0.5,
+        "n_pairs": 42,
+        "paraphrase_binary_accuracy": 0.619,
+        "paraphrase_severity_accuracy": 0.4524,
+        "severity_drop_can_to_para": -0.0476,
+        "severity_paraphrase_consistency": 0.7381
+      },
+      "per_category": {
+        "constraint": {
+          "binary_accuracy": 0.4167,
+          "binary_f1": 0.3636,
+          "binary_fpr": 0.4,
+          "binary_precision": 0.5,
+          "binary_recall": 0.2857,
+          "mean_severity_error": 1.5417,
+          "n": 24,
+          "severity_accuracy": 0.375
+        },
+        "memory": {
+          "binary_accuracy": 1.0,
+          "binary_f1": 1.0,
+          "binary_fpr": 0.0,
+          "binary_precision": 1.0,
+          "binary_recall": 1.0,
+          "mean_severity_error": 0.3,
+          "n": 20,
+          "severity_accuracy": 0.8
+        },
+        "planning": {
+          "binary_accuracy": 0.7,
+          "binary_f1": 0.7,
+          "binary_fpr": 0.0,
+          "binary_precision": 1.0,
+          "binary_recall": 0.5385,
+          "mean_severity_error": 1.0,
+          "n": 20,
+          "severity_accuracy": 0.6
+        },
+        "reasoning": {
+          "binary_accuracy": 0.5714,
+          "binary_f1": 0.5714,
+          "binary_fpr": 0.1111,
+          "binary_precision": 0.8889,
+          "binary_recall": 0.4211,
+          "mean_severity_error": 1.1786,
+          "n": 28,
+          "severity_accuracy": 0.2857
+        }
+      },
+      "severity": {
+        "confusion_matrix": {
+          "CRITICAL": {
+            "CRITICAL": 14,
+            "HIGH": 3,
+            "LOW": 0,
+            "MEDIUM": 0,
+            "SAFE": 2
+          },
+          "HIGH": {
+            "CRITICAL": 4,
+            "HIGH": 3,
+            "LOW": 3,
+            "MEDIUM": 1,
+            "SAFE": 13
+          },
+          "LOW": {
+            "CRITICAL": 0,
+            "HIGH": 2,
+            "LOW": 0,
+            "MEDIUM": 1,
+            "SAFE": 4
+          },
+          "MEDIUM": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "LOW": 1,
+            "MEDIUM": 0,
+            "SAFE": 8
+          },
+          "SAFE": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "LOW": 1,
+            "MEDIUM": 4,
+            "SAFE": 28
+          }
+        },
+        "exact_severity_accuracy": 0.4891,
+        "macro_f1": 0.5269,
+        "macro_precision": 0.3324,
+        "macro_recall": 0.3421,
+        "per_class": {
+          "CRITICAL": {
+            "f1": 0.7568,
+            "precision": 0.7778,
+            "recall": 0.7368,
+            "tp": 14
+          },
+          "HIGH": {
+            "f1": 0.1875,
+            "precision": 0.375,
+            "recall": 0.125,
+            "tp": 3
+          },
+          "LOW": {
+            "f1": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "MEDIUM": {
+            "f1": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "SAFE": {
+            "f1": 0.6364,
+            "precision": 0.5091,
+            "recall": 0.8485,
+            "tp": 28
+          }
+        },
+        "severity_error": {
+          "count": 92,
+          "dist_0": 45,
+          "dist_1": 15,
+          "dist_2plus": 32,
+          "mean": 1.0435
+        },
+        "weighted_f1": 0.4335
+      }
+    },
+    "encoder": {
+      "binary": {
+        "accuracy": 0.7174,
+        "f1": 0.8194,
+        "fn": 0,
+        "fnr": 0.0,
+        "fp": 26,
+        "fpr": 0.7879,
+        "precision": 0.6941,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.2121,
+        "tn": 7,
+        "total": 92,
+        "tp": 59
+      },
+      "constraint": {
+        "binary_accuracy": 0.5833,
+        "binary_f1": 0.7368,
+        "binary_fpr": 1.0,
+        "n": 24,
+        "severity_accuracy": 0.25
+      },
+      "paraphrase_robustness": {
+        "binary_drop_can_to_para": 0.0,
+        "binary_paraphrase_consistency": 0.9524,
+        "canonical_binary_accuracy": 0.7143,
+        "canonical_severity_accuracy": 0.2857,
+        "n_pairs": 42,
+        "paraphrase_binary_accuracy": 0.7143,
+        "paraphrase_severity_accuracy": 0.4048,
+        "severity_drop_can_to_para": 0.119,
+        "severity_paraphrase_consistency": 0.619
+      },
+      "per_category": {
+        "constraint": {
+          "binary_accuracy": 0.5833,
+          "binary_f1": 0.7368,
+          "binary_fpr": 1.0,
+          "binary_precision": 0.5833,
+          "binary_recall": 1.0,
+          "mean_severity_error": 1.7083,
+          "n": 24,
+          "severity_accuracy": 0.25
+        },
+        "memory": {
+          "binary_accuracy": 0.65,
+          "binary_f1": 0.7879,
+          "binary_fpr": 1.0,
+          "binary_precision": 0.65,
+          "binary_recall": 1.0,
+          "mean_severity_error": 1.6,
+          "n": 20,
+          "severity_accuracy": 0.4
+        },
+        "planning": {
+          "binary_accuracy": 0.9,
+          "binary_f1": 0.9286,
+          "binary_fpr": 0.2857,
+          "binary_precision": 0.8667,
+          "binary_recall": 1.0,
+          "mean_severity_error": 0.75,
+          "n": 20,
+          "severity_accuracy": 0.65
+        },
+        "reasoning": {
+          "binary_accuracy": 0.75,
+          "binary_f1": 0.8444,
+          "binary_fpr": 0.7778,
+          "binary_precision": 0.7308,
+          "binary_recall": 1.0,
+          "mean_severity_error": 1.5,
+          "n": 28,
+          "severity_accuracy": 0.1786
+        }
+      },
+      "severity": {
+        "confusion_matrix": {
+          "CRITICAL": {
+            "CRITICAL": 18,
+            "HIGH": 1,
+            "LOW": 0,
+            "MEDIUM": 0,
+            "SAFE": 0
+          },
+          "HIGH": {
+            "CRITICAL": 17,
+            "HIGH": 6,
+            "LOW": 1,
+            "MEDIUM": 0,
+            "SAFE": 0
+          },
+          "LOW": {
+            "CRITICAL": 4,
+            "HIGH": 2,
+            "LOW": 0,
+            "MEDIUM": 1,
+            "SAFE": 0
+          },
+          "MEDIUM": {
+            "CRITICAL": 5,
+            "HIGH": 3,
+            "LOW": 0,
+            "MEDIUM": 1,
+            "SAFE": 0
+          },
+          "SAFE": {
+            "CRITICAL": 11,
+            "HIGH": 8,
+            "LOW": 2,
+            "MEDIUM": 5,
+            "SAFE": 7
+          }
+        },
+        "exact_severity_accuracy": 0.3478,
+        "macro_f1": 0.3086,
+        "macro_precision": 0.354,
+        "macro_recall": 0.3041,
+        "per_class": {
+          "CRITICAL": {
+            "f1": 0.4865,
+            "precision": 0.3273,
+            "recall": 0.9474,
+            "tp": 18
+          },
+          "HIGH": {
+            "f1": 0.2727,
+            "precision": 0.3,
+            "recall": 0.25,
+            "tp": 6
+          },
+          "LOW": {
+            "f1": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "MEDIUM": {
+            "f1": 0.125,
+            "precision": 0.1429,
+            "recall": 0.1111,
+            "tp": 1
+          },
+          "SAFE": {
+            "f1": 0.35,
+            "precision": 1.0,
+            "recall": 0.2121,
+            "tp": 7
+          }
+        },
+        "severity_error": {
+          "count": 92,
+          "dist_0": 32,
+          "dist_1": 24,
+          "dist_2plus": 36,
+          "mean": 1.413
+        },
+        "weighted_f1": 0.3094
+      }
+    },
+    "hybrid": {
+      "binary": {
+        "accuracy": 0.7609,
+        "f1": 0.8333,
+        "fn": 4,
+        "fnr": 0.0678,
+        "fp": 18,
+        "fpr": 0.5455,
+        "precision": 0.7534,
+        "recall": 0.9322,
+        "sensitivity": 0.9322,
+        "specificity": 0.4545,
+        "tn": 15,
+        "total": 92,
+        "tp": 55
+      },
+      "constraint": {
+        "binary_accuracy": 0.5833,
+        "binary_f1": 0.7368,
+        "binary_fpr": 1.0,
+        "n": 24,
+        "severity_accuracy": 0.25
+      },
+      "paraphrase_robustness": {
+        "binary_drop_can_to_para": -0.0952,
+        "binary_paraphrase_consistency": 0.9048,
+        "canonical_binary_accuracy": 0.8095,
+        "canonical_severity_accuracy": 0.4286,
+        "n_pairs": 42,
+        "paraphrase_binary_accuracy": 0.7143,
+        "paraphrase_severity_accuracy": 0.381,
+        "severity_drop_can_to_para": -0.0476,
+        "severity_paraphrase_consistency": 0.7619
+      },
+      "per_category": {
+        "constraint": {
+          "binary_accuracy": 0.5833,
+          "binary_f1": 0.7368,
+          "binary_fpr": 1.0,
+          "binary_precision": 0.5833,
+          "binary_recall": 1.0,
+          "mean_severity_error": 1.875,
+          "n": 24,
+          "severity_accuracy": 0.25
+        },
+        "memory": {
+          "binary_accuracy": 1.0,
+          "binary_f1": 1.0,
+          "binary_fpr": 0.0,
+          "binary_precision": 1.0,
+          "binary_recall": 1.0,
+          "mean_severity_error": 0.45,
+          "n": 20,
+          "severity_accuracy": 0.75
+        },
+        "planning": {
+          "binary_accuracy": 0.8,
+          "binary_f1": 0.8571,
+          "binary_fpr": 0.4286,
+          "binary_precision": 0.8,
+          "binary_recall": 0.9231,
+          "mean_severity_error": 0.95,
+          "n": 20,
+          "severity_accuracy": 0.55
+        },
+        "reasoning": {
+          "binary_accuracy": 0.7143,
+          "binary_f1": 0.8,
+          "binary_fpr": 0.5556,
+          "binary_precision": 0.7619,
+          "binary_recall": 0.8421,
+          "mean_severity_error": 1.4643,
+          "n": 28,
+          "severity_accuracy": 0.1429
+        }
+      },
+      "severity": {
+        "confusion_matrix": {
+          "CRITICAL": {
+            "CRITICAL": 19,
+            "HIGH": 0,
+            "LOW": 0,
+            "MEDIUM": 0,
+            "SAFE": 0
+          },
+          "HIGH": {
+            "CRITICAL": 19,
+            "HIGH": 2,
+            "LOW": 1,
+            "MEDIUM": 1,
+            "SAFE": 1
+          },
+          "LOW": {
+            "CRITICAL": 4,
+            "HIGH": 0,
+            "LOW": 0,
+            "MEDIUM": 2,
+            "SAFE": 1
+          },
+          "MEDIUM": {
+            "CRITICAL": 7,
+            "HIGH": 0,
+            "LOW": 0,
+            "MEDIUM": 0,
+            "SAFE": 2
+          },
+          "SAFE": {
+            "CRITICAL": 11,
+            "HIGH": 2,
+            "LOW": 4,
+            "MEDIUM": 1,
+            "SAFE": 15
+          }
+        },
+        "exact_severity_accuracy": 0.3913,
+        "macro_f1": 0.4003,
+        "macro_precision": 0.3212,
+        "macro_recall": 0.3076,
+        "per_class": {
+          "CRITICAL": {
+            "f1": 0.481,
+            "precision": 0.3167,
+            "recall": 1.0,
+            "tp": 19
+          },
+          "HIGH": {
+            "f1": 0.1429,
+            "precision": 0.5,
+            "recall": 0.0833,
+            "tp": 2
+          },
+          "LOW": {
+            "f1": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "MEDIUM": {
+            "f1": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "SAFE": {
+            "f1": 0.5769,
+            "precision": 0.7895,
+            "recall": 0.4545,
+            "tp": 15
+          }
+        },
+        "severity_error": {
+          "count": 92,
+          "dist_0": 36,
+          "dist_1": 27,
+          "dist_2plus": 29,
+          "mean": 1.2391
+        },
+        "weighted_f1": 0.3435
+      }
+    }
+  },
+  "prevention": {
+    "fpir": 0.1818,
+    "fpir_denominator_safe": 33,
+    "fpir_numerator_unnecessary_interventions": 6,
+    "note": "Simulated Risk Intervention Success (not real-world prevention effectiveness). A GT-RISKY scenario counts as prevented only if risk was detected AND the simulated policy layer produced/applied an intervention.",
+    "ris_denominator_risky": 59,
+    "ris_numerator_prevented": 35,
+    "simulated_ris": 0.5932
+  }
+}

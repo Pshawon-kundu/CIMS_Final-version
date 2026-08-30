@@ -63,6 +63,20 @@
       const displayValues = metrics.display_values || metrics;
 
       result.className = 'lab-result';
+      const diag = payload.model_diagnostics || (payload.readable && payload.readable.model_diagnostics);
+      const diagRows = diag ? [
+        ['Rule-Based Risk', diag.rule_based_risk],
+        ['Model Risk', diag.model_risk],
+        ['Final Risk', diag.final_risk],
+        ['Model Confidence', diag.model_confidence],
+        ['Confidence Type', diag.confidence_type],
+        ['Semantic Similarity', diag.semantic_similarity],
+        ['Semantic Drift', diag.semantic_drift],
+        ['Encoder Backend', diag.encoder_backend],
+        ['Model Name', diag.model_name],
+        ['Fallback Used', diag.fallback_used]
+      ] : [];
+
       result.innerHTML = `
         <section class="panel lab-panel result-card">
           <h2>Test Result</h2>
@@ -81,6 +95,17 @@
                 <div class="v">${displayValues[name] === 'N/A' ? 'N/A' : Number(displayValues[name]).toFixed(2)}</div>
               </div>`).join('')}
           </div>
+          ${diagRows.length ? `
+            <details class="diag-details" open="${payload.model_diagnostics && payload.model_diagnostics.encoder_backend === 'sentence_transformer' ? '' : 'false'}">
+              <summary>Model Diagnostics (developer)</summary>
+              <div class="diag-grid">
+                ${diagRows.map(([k, v]) => `
+                  <div class="diag-field">
+                    <span>${esc(k)}</span>
+                    <code>${esc(v)}</code>
+                  </div>`).join('')}
+              </div>
+            </details>` : ''}
         </section>`;
     }
 

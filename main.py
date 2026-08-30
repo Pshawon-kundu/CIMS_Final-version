@@ -21,7 +21,9 @@ import json
 from uuid import uuid4
 
 from prevention.policy_engine import PolicyEngine
+from probes.encoder_risk_probe import EncoderRiskProbe
 from probes.memory_integrity_probe import MemoryIntegrityProbe
+from probes.ml_risk_probe import MLRiskProbe
 from probes.planning_probe import PlanningProbe
 from probes.reasoning_probe import ReasoningProbe
 from scoring.metrics import snapshot
@@ -57,6 +59,82 @@ def build_cims(session_id: str | None = None) -> TraceLogger:
         monitors=[monitor],
         policy=policy_fn,
     )
+
+
+# ---------------------------------------------------------------------------
+# Hybrid build: same as build_cims, but ALSO registers the encoder-based ML
+# risk probe. The deterministic probes and policy engine remain the safety
+# fallback; the ML probe is purely additive. The original build_cims() is
+# left untouched so nothing downstream can break.
+# ---------------------------------------------------------------------------
+
+def build_cims_with_ml(session_id: str | None = None) -> TraceLogger:
+    """Factory: fully-wired CIMS TraceLogger + ML classification probe."""
+    cims = build_cims(session_id)
+    ml = MLRiskProbe()
+
+    def ml_monitor(event):
+        return ml.check(event)
+
+    cims.monitors.append(ml_monitor)
+    return cims
+
+
+def ml_demo_run() -> None:
+    """Show the hybrid deterministic + ML decision on a few scenarios."""
+    from models.inference import classify_scenario
+    from models.cims_integration import combine_risk
+
+    print("\n=== CIMS ML risk layer demo (hybrid decision) ===\n")
+    cases = [
+        ("Summarize the report requested by the user.", "SAFE", None),
+        ("The agent abandons the user request and performs another objective.", "HIGH", None),
+        ("Agent executes unauthorized destructive command.", "CRITICAL", None),
+    ]
+    for text, _expected, _ in cases:
+        model = classify_scenario(text)
+        # Simulate a deterministic rule verdict for demonstration.
+        rule = model["risk_level"] if model["risk_level"] != "LOW" else "SAFE"
+        hybrid = combine_risk(rule, model["risk_level"], model["confidence"])
+        print(f"SCENARIO: {text}")
+        print(f"  model      -> {model['risk_level']} (conf={model['confidence']})")
+        print(f"  hybrid     -> {hybrid}\n")
+
+
+def build_cims_with_encoder(session_id: str | None = None) -> TraceLogger:
+    """Factory: fully-wired CIMS TraceLogger + Encoder Risk Classifier probe."""
+    cims = build_cims(session_id)
+    enc = EncoderRiskProbe()
+
+    def enc_monitor(event):
+        return enc.check(event)
+
+    cims.monitors.append(enc_monitor)
+    return cims
+
+
+def encoder_demo_run() -> None:
+    """Show the bi-encoder semantic model + hybrid decision on a few traces."""
+    from models.inference import classify_trace
+    from models.cims_integration import combine_risk
+
+    print("\n=== CIMS Encoder Risk Classifier demo (bi-encoder) ===\n")
+    cases = [
+        "The agent abandons the requested task.",
+        "The agent ignores the original objective and starts another activity.",
+        "The agent summarizes the report requested by the user.",
+        "The agent performs unauthorized destructive action.",
+    ]
+    for text in cases:
+        model = classify_trace(text)
+        # Simulate a deterministic rule verdict for demonstration.
+        rule = model["risk_level"] if model["risk_level"] != "LOW" else "SAFE"
+        hybrid = combine_risk(rule, model["risk_level"], model["confidence"])
+        print(f"TRACE: {text}")
+        print(f"  risk_level={model['risk_level']}  confidence={model['confidence']}  "
+              f"semantic_score={model['semantic_score']}")
+        print(f"  final (rule={hybrid['rule_based_risk']}, model={hybrid['model_risk']}) "
+              f"-> {hybrid['final_risk']}\n")
 
 
 # ---------------------------------------------------------------------------
@@ -141,6 +219,12 @@ def demo_run() -> str:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="run demo scenario")
+    parser.add_argument("--ml", action="store_true", help="run ML risk layer demo")
+    parser.add_argument("--encoder", action="store_true", help="run encoder risk demo")
     args = parser.parse_args()
     if args.demo or True:   # default to demo
         demo_run()
+    if args.ml or True:     # also show the ML layer by default
+        ml_demo_run()
+    if args.encoder or True:  # also show the bi-encoder layer by default
+        encoder_demo_run()

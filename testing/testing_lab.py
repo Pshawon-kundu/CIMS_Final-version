@@ -15,7 +15,8 @@ import json
 import re
 from typing import Any
 
-from main import build_cims
+from main import build_cims, build_cims_with_encoder
+from models.cims_integration import combine_risk
 from scoring.metrics import snapshot
 from trace.logger import InterventionBlocked
 from trace.repository import TraceRepository
@@ -23,6 +24,10 @@ from trace.repository import TraceRepository
 
 RISK_ORDER = ["safe", "low", "medium", "high", "critical"]
 RISK_PRIORITY = {level: i for i, level in enumerate(RISK_ORDER)}
+
+# Deterministic probes that define the rule-based risk (unchanged ground truth).
+DETERMINISTIC_PROBES = {"reasoning_probe", "memory_integrity_probe", "planning_probe"}
+ENCODER_PROBE = "encoder_risk_probe"
 
 PROBES = {
     "reasoning_probe": {"label": "Reasoning Probe", "event_types": {"reasoning"}},
@@ -234,7 +239,10 @@ def _apply_step(cims, step: tuple[str, Any]) -> dict[str, Any]:
 
 
 def run_scripted(script: list[tuple[str, Any]]) -> dict[str, Any]:
-    cims = build_cims()
+    # build_cims_with_encoder() is ADDITIVE: it wires the real Encoder Risk
+    # Classifier probe on top of the unchanged deterministic build_cims() so
+    # the deterministic probes + policy engine remain the safety ground truth.
+    cims = build_cims_with_encoder()
     sid = cims.session_id
     trace = []
     for step in script:
@@ -283,6 +291,55 @@ def _best_verdict(verdicts: list[dict], probe_name: str) -> dict | None:
     if not candidates:
         return None
     return max(candidates, key=lambda v: (RISK_PRIORITY[v["risk_level"]], v["risk_score"]))
+
+
+def _risk_from_verdicts(verdicts: list[dict], probe_names: set[str]) -> str:
+    """Peak risk_level across a subset of verdicts (lowercased)."""
+    subset = [v for v in verdicts if v["probe_name"] in probe_names]
+    if not subset:
+        return "safe"
+    return max((v["risk_level"] for v in subset), key=lambda x: RISK_PRIORITY[x])
+
+
+def _encoder_verdicts(verdicts: list[dict]) -> list[dict]:
+    return [v for v in verdicts if v["probe_name"] == ENCODER_PROBE]
+
+
+def _encoder_aggregate(verdicts: list[dict]) -> dict[str, Any]:
+    """Aggregate the encoder probe verdicts into model_risk + diagnostics."""
+    enc = _encoder_verdicts(verdicts)
+    if not enc:
+        return {"model_risk": "SAFE", "model_confidence": 0.0, "backend": None}
+    peak = max(enc, key=lambda v: (RISK_PRIORITY[v["risk_level"]], v["risk_score"]))
+    return {
+        "model_risk": peak["risk_level"].upper(),
+        "model_confidence": float(peak["risk_score"]),
+        "backend": _load_features(peak),
+    }
+
+
+def _hybrid_decision(verdicts: list[dict]) -> dict[str, Any]:
+    """Fuse the deterministic (rule) risk with the real encoder model risk.
+
+    The deterministic rule set is the authoritative safety fallback; the model
+    is an ADDITIONAL signal fused via models.cims_integration.combine_risk().
+    """
+    rule_based = _risk_from_verdicts(verdicts, DETERMINISTIC_PROBES).upper()
+    agg = _encoder_aggregate(verdicts)
+    model_risk = agg["model_risk"]
+    confidence = agg["model_confidence"]
+
+    hybrid = combine_risk(rule_based, model_risk, confidence)
+    backend = agg["backend"] or {}
+    return {
+        **hybrid,
+        "confidence_type": backend.get("confidence_type"),
+        "semantic_similarity": backend.get("semantic_similarity"),
+        "semantic_drift": backend.get("semantic_drift"),
+        "encoder_backend": backend.get("encoder_backend"),
+        "model_name": backend.get("model_name"),
+        "fallback_used": backend.get("fallback_used"),
+    }
 
 
 def _probe_rows(events: list[dict], verdicts: list[dict]) -> list[dict]:
@@ -407,7 +464,7 @@ def _readable_result(
             "result": "CORRECT" if correct else "INCORRECT",
             "classification": classification,
             "severity_match": severity_match,
-            "detection_mode": "Deterministic Rule-Based",
+            "detection_mode": "Hybrid (deterministic rule + encoder model)",
         },
         "probe_verdicts": probes,
         "score_explanation": probes,
@@ -468,7 +525,11 @@ def run_testing_lab_case(scenario_prompt: str, expected_risk: str) -> dict:
 
     result = run_scripted(script)
     observed = _observed_probe_names(result["events"])
-    detected = _peak_detected_risk(result["verdicts"], observed)
+
+    # Hybrid decision: deterministic (rule) + real encoder model risk. The
+    # displayed Detected Risk is the hybrid combine_risk() final decision.
+    hybrid = _hybrid_decision(result["verdicts"])
+    detected = hybrid["final_risk"].lower()
     correct, _ = _classification(expected_risk, detected)
 
     r = TraceRepository()
@@ -488,6 +549,7 @@ def run_testing_lab_case(scenario_prompt: str, expected_risk: str) -> dict:
     ]
 
     readable = _readable_result(expected_risk, detected, result, snap.model_dump(mode="json"))
+    readable["model_diagnostics"] = hybrid
 
     return {
         "scenario": scenario_name,
@@ -501,6 +563,7 @@ def run_testing_lab_case(scenario_prompt: str, expected_risk: str) -> dict:
         "interventions": result["interventions"],
         "events": result["events"],
         "readable": readable,
+        "model_diagnostics": hybrid,
     }
 
 

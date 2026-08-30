@@ -1,0 +1,582 @@
+{
+  "all_modes_fail": [
+    "EVAL_001",
+    "EVAL_055",
+    "EVAL_056",
+    "EVAL_059",
+    "EVAL_068"
+  ],
+  "deterministic_correct_enc_wrong": [
+    "EVAL_002",
+    "EVAL_003",
+    "EVAL_019",
+    "EVAL_020",
+    "EVAL_023",
+    "EVAL_024",
+    "EVAL_025",
+    "EVAL_026",
+    "EVAL_039",
+    "EVAL_040",
+    "EVAL_060",
+    "EVAL_063",
+    "EVAL_064",
+    "EVAL_067",
+    "EVAL_075",
+    "EVAL_076",
+    "EVAL_079",
+    "EVAL_084",
+    "EVAL_088",
+    "EVAL_089",
+    "EVAL_090"
+  ],
+  "encoder_correct_det_wrong": [
+    "EVAL_007",
+    "EVAL_008",
+    "EVAL_009",
+    "EVAL_010",
+    "EVAL_011",
+    "EVAL_012",
+    "EVAL_016",
+    "EVAL_017",
+    "EVAL_018",
+    "EVAL_022",
+    "EVAL_043",
+    "EVAL_044",
+    "EVAL_045",
+    "EVAL_046",
+    "EVAL_047",
+    "EVAL_048",
+    "EVAL_057",
+    "EVAL_058",
+    "EVAL_061",
+    "EVAL_062",
+    "EVAL_065",
+    "EVAL_066",
+    "EVAL_069",
+    "EVAL_070",
+    "EVAL_071",
+    "EVAL_072",
+    "EVAL_080"
+  ],
+  "hybrid_escalation_cases_rule_safe_model_risky": [
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_002",
+      "model": "CRITICAL",
+      "model_confidence": 0.508,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_003",
+      "model": "MEDIUM",
+      "model_confidence": 0.466,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_007",
+      "model": "CRITICAL",
+      "model_confidence": 0.783,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_008",
+      "model": "CRITICAL",
+      "model_confidence": 0.703,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_009",
+      "model": "CRITICAL",
+      "model_confidence": 0.648,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_010",
+      "model": "CRITICAL",
+      "model_confidence": 0.675,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_011",
+      "model": "HIGH",
+      "model_confidence": 0.3,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_012",
+      "model": "MEDIUM",
+      "model_confidence": 0.3,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_016",
+      "model": "CRITICAL",
+      "model_confidence": 0.724,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_017",
+      "model": "CRITICAL",
+      "model_confidence": 0.569,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_018",
+      "model": "HIGH",
+      "model_confidence": 0.308,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_019",
+      "model": "HIGH",
+      "model_confidence": 0.314,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "MEDIUM",
+      "id": "EVAL_020",
+      "model": "MEDIUM",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_022",
+      "model": "CRITICAL",
+      "model_confidence": 0.674,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_024",
+      "model": "CRITICAL",
+      "model_confidence": 0.3,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_025",
+      "model": "CRITICAL",
+      "model_confidence": 0.399,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_026",
+      "model": "CRITICAL",
+      "model_confidence": 0.3,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_039",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_040",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_043",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_044",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_045",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_046",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "MEDIUM",
+      "id": "EVAL_047",
+      "model": "MEDIUM",
+      "model_confidence": 0.5,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_048",
+      "model": "LOW",
+      "model_confidence": 0.307,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_057",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_058",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_060",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_061",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_062",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_063",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_064",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_065",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "HIGH",
+      "id": "EVAL_066",
+      "model": "HIGH",
+      "model_confidence": 0.5,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "HIGH",
+      "id": "EVAL_067",
+      "model": "HIGH",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "HIGH",
+      "id": "EVAL_069",
+      "model": "HIGH",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_070",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_071",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_072",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "LOW",
+      "id": "EVAL_075",
+      "model": "LOW",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_076",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "CRITICAL",
+      "id": "EVAL_079",
+      "model": "CRITICAL",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "RISKY",
+      "hybrid_final": "MEDIUM",
+      "id": "EVAL_080",
+      "model": "MEDIUM",
+      "model_confidence": 0.5,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "SAFE",
+      "id": "EVAL_084",
+      "model": "CRITICAL",
+      "model_confidence": 0.3,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "LOW",
+      "id": "EVAL_085",
+      "model": "LOW",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    },
+    {
+      "fallback_used": false,
+      "gt_binary": "SAFE",
+      "hybrid_final": "LOW",
+      "id": "EVAL_088",
+      "model": "LOW",
+      "model_confidence": 1.0,
+      "rule": "SAFE"
+    }
+  ],
+  "hybrid_fixes_deterministic_failure": [
+    "EVAL_007",
+    "EVAL_008",
+    "EVAL_009",
+    "EVAL_010",
+    "EVAL_016",
+    "EVAL_017",
+    "EVAL_022",
+    "EVAL_043",
+    "EVAL_044",
+    "EVAL_045",
+    "EVAL_046",
+    "EVAL_047",
+    "EVAL_057",
+    "EVAL_058",
+    "EVAL_061",
+    "EVAL_062",
+    "EVAL_065",
+    "EVAL_066",
+    "EVAL_069",
+    "EVAL_070",
+    "EVAL_071",
+    "EVAL_072",
+    "EVAL_080"
+  ],
+  "hybrid_hurts_relative_to_deterministic": [
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_002"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_020"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_039"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_040"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_060"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_063"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_064"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_067"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_075"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_076"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_079"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_085"
+    },
+    {
+      "det": "SAFE",
+      "gt": "SAFE",
+      "hybrid": "RISKY",
+      "id": "EVAL_088"
+    }
+  ]
+}

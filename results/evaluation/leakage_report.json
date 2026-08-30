@@ -1,0 +1,9 @@
+{
+  "count_exact_duplicates": 0,
+  "count_flagged_near_duplicates": 0,
+  "count_samples": 92,
+  "flagged_samples": [],
+  "max_char_similarity_overall": 0.795,
+  "max_token_jaccard_overall": 0.6923,
+  "rule": "exact duplicates forbidden; >=0.8 token jaccard or >=0.85 char similarity to a prototype flagged for manual review"
+}
