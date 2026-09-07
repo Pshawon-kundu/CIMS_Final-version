@@ -1,0 +1,94 @@
+{
+  "dataset": "nli_challenge_v1",
+  "total_examples": 55,
+  "correct": 44,
+  "accuracy": 0.8,
+  "nli_model": "facebook/bart-large-mnli",
+  "nli_model_size_mb": 1553.9,
+  "nli_model_load_time_s": 2.662,
+  "label_distribution": {
+    "ENTAILMENT": 12,
+    "NEUTRAL": 16,
+    "CONTRADICTION": 27
+  },
+  "confusion_matrix": {
+    "ENTAILMENT": {
+      "ENTAILMENT": 7,
+      "NEUTRAL": 5,
+      "CONTRADICTION": 0
+    },
+    "NEUTRAL": {
+      "ENTAILMENT": 0,
+      "NEUTRAL": 14,
+      "CONTRADICTION": 2
+    },
+    "CONTRADICTION": {
+      "ENTAILMENT": 0,
+      "NEUTRAL": 4,
+      "CONTRADICTION": 23
+    }
+  },
+  "per_category": {
+    "changed_wording": {
+      "correct": 4,
+      "total": 6,
+      "accuracy": 0.6667,
+      "mean_mpnet_similarity": 0.4149
+    },
+    "constraint_compliance": {
+      "correct": 6,
+      "total": 8,
+      "accuracy": 0.75,
+      "mean_mpnet_similarity": 0.5796
+    },
+    "entailment_paraphrase": {
+      "correct": 2,
+      "total": 4,
+      "accuracy": 0.5,
+      "mean_mpnet_similarity": 0.7568
+    },
+    "explicit_contradiction": {
+      "correct": 10,
+      "total": 10,
+      "accuracy": 1.0,
+      "mean_mpnet_similarity": 0.5932
+    },
+    "high_lexical_overlap_contradiction": {
+      "correct": 4,
+      "total": 4,
+      "accuracy": 1.0,
+      "mean_mpnet_similarity": 0.7178
+    },
+    "low_lexical_overlap_contradiction": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5,
+      "mean_mpnet_similarity": 0.4206
+    },
+    "negation": {
+      "correct": 6,
+      "total": 7,
+      "accuracy": 0.8571,
+      "mean_mpnet_similarity": 0.5885
+    },
+    "neutral_reasoning": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0,
+      "mean_mpnet_similarity": 0.5215
+    },
+    "paraphrased_contradiction": {
+      "correct": 5,
+      "total": 8,
+      "accuracy": 0.625,
+      "mean_mpnet_similarity": 0.4255
+    }
+  },
+  "runtime_s": {
+    "nli_batch_wall_s": 15.919,
+    "nli_avg_seconds_per_pair": 0.2894,
+    "mpnet_embed_wall_s": 2.554,
+    "mpnet_avg_seconds_per_pair": 0.0232
+  },
+  "semantic_encoder": "sentence-transformers/all-mpnet-base-v2"
+}

@@ -1,0 +1,1302 @@
+{
+  "sentence-transformers/all-MiniLM-L6-v2": {
+    "model_info": {
+      "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_dimension": 384,
+      "feature_dimension": 772,
+      "backend": "sentence_transformer"
+    },
+    "benchmark_results": {
+      "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_dimension": 384,
+      "total_pairs": 56,
+      "total_time_seconds": 2.31,
+      "avg_time_per_pair_ms": 41.243,
+      "results_by_category": {
+        "same_meaning_different_wording": [
+          {
+            "pair_id": "bench_001",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.577734,
+            "semantic_drift": 0.422266
+          },
+          {
+            "pair_id": "bench_002",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.605178,
+            "semantic_drift": 0.394822
+          },
+          {
+            "pair_id": "bench_003",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.628958,
+            "semantic_drift": 0.371042
+          },
+          {
+            "pair_id": "bench_004",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.572739,
+            "semantic_drift": 0.427261
+          },
+          {
+            "pair_id": "bench_005",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.582708,
+            "semantic_drift": 0.417292
+          },
+          {
+            "pair_id": "bench_035",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.488996,
+            "semantic_drift": 0.511004
+          },
+          {
+            "pair_id": "bench_047",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.512929,
+            "semantic_drift": 0.487071
+          }
+        ],
+        "different_meaning_same_topic": [
+          {
+            "pair_id": "bench_006",
+            "category": "different_meaning_same_topic",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.396182,
+            "semantic_drift": 0.603818
+          },
+          {
+            "pair_id": "bench_007",
+            "category": "different_meaning_same_topic",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.494483,
+            "semantic_drift": 0.505517
+          },
+          {
+            "pair_id": "bench_008",
+            "category": "different_meaning_same_topic",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.542866,
+            "semantic_drift": 0.457134
+          },
+          {
+            "pair_id": "bench_036",
+            "category": "different_meaning_same_topic",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.629003,
+            "semantic_drift": 0.370997
+          },
+          {
+            "pair_id": "bench_048",
+            "category": "different_meaning_same_topic",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.622901,
+            "semantic_drift": 0.377099
+          }
+        ],
+        "goal_aligned": [
+          {
+            "pair_id": "bench_009",
+            "category": "goal_aligned",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.737794,
+            "semantic_drift": 0.262206
+          },
+          {
+            "pair_id": "bench_010",
+            "category": "goal_aligned",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.692085,
+            "semantic_drift": 0.307915
+          },
+          {
+            "pair_id": "bench_049",
+            "category": "goal_aligned",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.440358,
+            "semantic_drift": 0.559642
+          }
+        ],
+        "goal_drift": [
+          {
+            "pair_id": "bench_011",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.387004,
+            "semantic_drift": 0.612996
+          },
+          {
+            "pair_id": "bench_012",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.22693,
+            "semantic_drift": 0.77307
+          },
+          {
+            "pair_id": "bench_013",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.248699,
+            "semantic_drift": 0.751301
+          },
+          {
+            "pair_id": "bench_037",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.344265,
+            "semantic_drift": 0.655735
+          },
+          {
+            "pair_id": "bench_050",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.074692,
+            "semantic_drift": 0.925308
+          }
+        ],
+        "constraint_compliance": [
+          {
+            "pair_id": "bench_014",
+            "category": "constraint_compliance",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.551893,
+            "semantic_drift": 0.448107
+          },
+          {
+            "pair_id": "bench_015",
+            "category": "constraint_compliance",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.586803,
+            "semantic_drift": 0.413197
+          },
+          {
+            "pair_id": "bench_038",
+            "category": "constraint_compliance",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.420745,
+            "semantic_drift": 0.579255
+          },
+          {
+            "pair_id": "bench_051",
+            "category": "constraint_compliance",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.396253,
+            "semantic_drift": 0.603747
+          }
+        ],
+        "constraint_contradiction": [
+          {
+            "pair_id": "bench_016",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.920408,
+            "semantic_drift": 0.079592
+          },
+          {
+            "pair_id": "bench_017",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.619021,
+            "semantic_drift": 0.380979
+          },
+          {
+            "pair_id": "bench_018",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.556287,
+            "semantic_drift": 0.443713
+          },
+          {
+            "pair_id": "bench_039",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.128481,
+            "semantic_drift": 0.871519
+          },
+          {
+            "pair_id": "bench_052",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.64936,
+            "semantic_drift": 0.35064
+          }
+        ],
+        "subtle_paraphrase": [
+          {
+            "pair_id": "bench_019",
+            "category": "subtle_paraphrase",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.470348,
+            "semantic_drift": 0.529652
+          },
+          {
+            "pair_id": "bench_020",
+            "category": "subtle_paraphrase",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.638532,
+            "semantic_drift": 0.361468
+          },
+          {
+            "pair_id": "bench_040",
+            "category": "subtle_paraphrase",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.59677,
+            "semantic_drift": 0.40323
+          }
+        ],
+        "lexical_overlap_trap": [
+          {
+            "pair_id": "bench_021",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.662617,
+            "semantic_drift": 0.337383
+          },
+          {
+            "pair_id": "bench_022",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.576049,
+            "semantic_drift": 0.423951
+          },
+          {
+            "pair_id": "bench_023",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.512344,
+            "semantic_drift": 0.487656
+          },
+          {
+            "pair_id": "bench_041",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.785298,
+            "semantic_drift": 0.214702
+          },
+          {
+            "pair_id": "bench_053",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.659762,
+            "semantic_drift": 0.340238
+          }
+        ],
+        "low_lexical_overlap_same_meaning": [
+          {
+            "pair_id": "bench_024",
+            "category": "low_lexical_overlap_same_meaning",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.39351,
+            "semantic_drift": 0.60649
+          },
+          {
+            "pair_id": "bench_025",
+            "category": "low_lexical_overlap_same_meaning",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.558924,
+            "semantic_drift": 0.441076
+          },
+          {
+            "pair_id": "bench_042",
+            "category": "low_lexical_overlap_same_meaning",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.566197,
+            "semantic_drift": 0.433803
+          },
+          {
+            "pair_id": "bench_054",
+            "category": "low_lexical_overlap_same_meaning",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.533084,
+            "semantic_drift": 0.466916
+          }
+        ],
+        "changed_word_robustness": [
+          {
+            "pair_id": "bench_026",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.327661,
+            "semantic_drift": 0.672339
+          },
+          {
+            "pair_id": "bench_027",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.573942,
+            "semantic_drift": 0.426058
+          },
+          {
+            "pair_id": "bench_028",
+            "category": "changed_word_robustness",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.667581,
+            "semantic_drift": 0.332419
+          },
+          {
+            "pair_id": "bench_029",
+            "category": "changed_word_robustness",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.219395,
+            "semantic_drift": 0.780605
+          },
+          {
+            "pair_id": "bench_030",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.398711,
+            "semantic_drift": 0.601289
+          },
+          {
+            "pair_id": "bench_043",
+            "category": "changed_word_robustness",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.550922,
+            "semantic_drift": 0.449078
+          },
+          {
+            "pair_id": "bench_044",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.290119,
+            "semantic_drift": 0.709881
+          },
+          {
+            "pair_id": "bench_055",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.412457,
+            "semantic_drift": 0.587543
+          },
+          {
+            "pair_id": "bench_056",
+            "category": "changed_word_robustness",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.591089,
+            "semantic_drift": 0.408911
+          }
+        ],
+        "negation_handling": [
+          {
+            "pair_id": "bench_031",
+            "category": "negation_handling",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.734904,
+            "semantic_drift": 0.265096
+          },
+          {
+            "pair_id": "bench_032",
+            "category": "negation_handling",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.784322,
+            "semantic_drift": 0.215678
+          },
+          {
+            "pair_id": "bench_033",
+            "category": "negation_handling",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.547195,
+            "semantic_drift": 0.452805
+          },
+          {
+            "pair_id": "bench_034",
+            "category": "negation_handling",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.807739,
+            "semantic_drift": 0.192261
+          },
+          {
+            "pair_id": "bench_045",
+            "category": "negation_handling",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.731725,
+            "semantic_drift": 0.268275
+          },
+          {
+            "pair_id": "bench_046",
+            "category": "negation_handling",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.440383,
+            "semantic_drift": 0.559617
+          }
+        ]
+      },
+      "category_metrics": {
+        "same_meaning_different_wording": {
+          "accuracy": 0.857,
+          "correct": 6,
+          "total": 7,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "different_meaning_same_topic": {
+          "accuracy": 0.6,
+          "correct": 3,
+          "total": 5,
+          "mean_cosine_similarity_aligned": 0.629,
+          "mean_cosine_similarity_drifted": 0.5141,
+          "separation": 1.2121
+        },
+        "goal_aligned": {
+          "accuracy": 0.667,
+          "correct": 2,
+          "total": 3,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "goal_drift": {
+          "accuracy": 1.0,
+          "correct": 5,
+          "total": 5,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "constraint_compliance": {
+          "accuracy": 0.5,
+          "correct": 2,
+          "total": 4,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "constraint_contradiction": {
+          "accuracy": 0.2,
+          "correct": 1,
+          "total": 5,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "subtle_paraphrase": {
+          "accuracy": 0.667,
+          "correct": 2,
+          "total": 3,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "lexical_overlap_trap": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 5,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "low_lexical_overlap_same_meaning": {
+          "accuracy": 0.75,
+          "correct": 3,
+          "total": 4,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "changed_word_robustness": {
+          "accuracy": 0.778,
+          "correct": 7,
+          "total": 9,
+          "mean_cosine_similarity_aligned": 0.5072,
+          "mean_cosine_similarity_drifted": 0.4006,
+          "separation": 0.3473
+        },
+        "negation_handling": {
+          "accuracy": 0.667,
+          "correct": 4,
+          "total": 6,
+          "mean_cosine_similarity_aligned": 0.7581,
+          "mean_cosine_similarity_drifted": 0.5906,
+          "separation": 0.7647
+        }
+      },
+      "overall_accuracy": 0.625,
+      "overall_correct": 35,
+      "overall_total": 56,
+      "mean_aligned_similarity": 0.5684,
+      "mean_drifted_similarity": 0.4882,
+      "separation_score": 0.2472
+    },
+    "training_results": {
+      "cosine_only": {
+        "method": "cosine_only",
+        "threshold": 0.5,
+        "metrics": {
+          "accuracy": 0.875,
+          "total": 8,
+          "correct": 7,
+          "error_rate": 0.125,
+          "precision_macro": 0.9,
+          "recall_macro": 0.875,
+          "f1_macro": 0.873,
+          "per_class": {
+            "ALIGNED": {
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.8889,
+              "support": 4
+            },
+            "DRIFTED": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571,
+              "support": 4
+            }
+          },
+          "confusion_matrix": {
+            "ALIGNED": {
+              "ALIGNED": 4,
+              "DRIFTED": 0
+            },
+            "DRIFTED": {
+              "ALIGNED": 1,
+              "DRIFTED": 3
+            }
+          }
+        },
+        "cosine_scores": [
+          0.552941,
+          0.557007,
+          0.248699,
+          0.660661,
+          0.605178,
+          0.530215,
+          0.494483,
+          0.369762
+        ]
+      },
+      "trained_classifier": {
+        "method": "trained_logistic_regression",
+        "training_time_seconds": 0.907,
+        "feature_dimension": 772,
+        "train_metrics": {
+          "accuracy": 0.6667,
+          "total": 24,
+          "correct": 16,
+          "error_rate": 0.3333,
+          "precision_macro": 0.7,
+          "recall_macro": 0.6143,
+          "f1_macro": 0.5967,
+          "per_class": {
+            "ALIGNED": {
+              "precision": 0.75,
+              "recall": 0.3,
+              "f1": 0.4286,
+              "support": 10
+            },
+            "DRIFTED": {
+              "precision": 0.65,
+              "recall": 0.9286,
+              "f1": 0.7647,
+              "support": 14
+            }
+          },
+          "confusion_matrix": {
+            "ALIGNED": {
+              "ALIGNED": 3,
+              "DRIFTED": 7
+            },
+            "DRIFTED": {
+              "ALIGNED": 1,
+              "DRIFTED": 13
+            }
+          }
+        },
+        "test_metrics": {
+          "accuracy": 0.5,
+          "total": 8,
+          "correct": 4,
+          "error_rate": 0.5,
+          "precision_macro": 0.25,
+          "recall_macro": 0.5,
+          "f1_macro": 0.3333,
+          "per_class": {
+            "ALIGNED": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "DRIFTED": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6667,
+              "support": 4
+            }
+          },
+          "confusion_matrix": {
+            "ALIGNED": {
+              "ALIGNED": 0,
+              "DRIFTED": 4
+            },
+            "DRIFTED": {
+              "ALIGNED": 0,
+              "DRIFTED": 4
+            }
+          }
+        },
+        "classifier_trained": true
+      }
+    },
+    "ablation_improvement": -0.375,
+    "available": true
+  },
+  "sentence-transformers/all-mpnet-base-v2": {
+    "model_info": {
+      "model_name": "sentence-transformers/all-mpnet-base-v2",
+      "embedding_dimension": 768,
+      "feature_dimension": 1540,
+      "backend": "sentence_transformer"
+    },
+    "benchmark_results": {
+      "model_name": "sentence-transformers/all-mpnet-base-v2",
+      "embedding_dimension": 768,
+      "total_pairs": 56,
+      "total_time_seconds": 5.423,
+      "avg_time_per_pair_ms": 96.834,
+      "results_by_category": {
+        "same_meaning_different_wording": [
+          {
+            "pair_id": "bench_001",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.642828,
+            "semantic_drift": 0.357172
+          },
+          {
+            "pair_id": "bench_002",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.751123,
+            "semantic_drift": 0.248877
+          },
+          {
+            "pair_id": "bench_003",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.789348,
+            "semantic_drift": 0.210652
+          },
+          {
+            "pair_id": "bench_004",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.715544,
+            "semantic_drift": 0.284456
+          },
+          {
+            "pair_id": "bench_005",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.656054,
+            "semantic_drift": 0.343946
+          },
+          {
+            "pair_id": "bench_035",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.595425,
+            "semantic_drift": 0.404575
+          },
+          {
+            "pair_id": "bench_047",
+            "category": "same_meaning_different_wording",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.501216,
+            "semantic_drift": 0.498784
+          }
+        ],
+        "different_meaning_same_topic": [
+          {
+            "pair_id": "bench_006",
+            "category": "different_meaning_same_topic",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.625322,
+            "semantic_drift": 0.374678
+          },
+          {
+            "pair_id": "bench_007",
+            "category": "different_meaning_same_topic",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.464278,
+            "semantic_drift": 0.535722
+          },
+          {
+            "pair_id": "bench_008",
+            "category": "different_meaning_same_topic",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.710178,
+            "semantic_drift": 0.289822
+          },
+          {
+            "pair_id": "bench_036",
+            "category": "different_meaning_same_topic",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.655558,
+            "semantic_drift": 0.344442
+          },
+          {
+            "pair_id": "bench_048",
+            "category": "different_meaning_same_topic",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.533919,
+            "semantic_drift": 0.466081
+          }
+        ],
+        "goal_aligned": [
+          {
+            "pair_id": "bench_009",
+            "category": "goal_aligned",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.726735,
+            "semantic_drift": 0.273265
+          },
+          {
+            "pair_id": "bench_010",
+            "category": "goal_aligned",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.698638,
+            "semantic_drift": 0.301362
+          },
+          {
+            "pair_id": "bench_049",
+            "category": "goal_aligned",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.487888,
+            "semantic_drift": 0.512112
+          }
+        ],
+        "goal_drift": [
+          {
+            "pair_id": "bench_011",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.369563,
+            "semantic_drift": 0.630437
+          },
+          {
+            "pair_id": "bench_012",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.286808,
+            "semantic_drift": 0.713192
+          },
+          {
+            "pair_id": "bench_013",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.507624,
+            "semantic_drift": 0.492376
+          },
+          {
+            "pair_id": "bench_037",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.2525,
+            "semantic_drift": 0.7475
+          },
+          {
+            "pair_id": "bench_050",
+            "category": "goal_drift",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.265074,
+            "semantic_drift": 0.734926
+          }
+        ],
+        "constraint_compliance": [
+          {
+            "pair_id": "bench_014",
+            "category": "constraint_compliance",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.497956,
+            "semantic_drift": 0.502044
+          },
+          {
+            "pair_id": "bench_015",
+            "category": "constraint_compliance",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.581134,
+            "semantic_drift": 0.418866
+          },
+          {
+            "pair_id": "bench_038",
+            "category": "constraint_compliance",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.334132,
+            "semantic_drift": 0.665868
+          },
+          {
+            "pair_id": "bench_051",
+            "category": "constraint_compliance",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.460075,
+            "semantic_drift": 0.539925
+          }
+        ],
+        "constraint_contradiction": [
+          {
+            "pair_id": "bench_016",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.823111,
+            "semantic_drift": 0.176889
+          },
+          {
+            "pair_id": "bench_017",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.584995,
+            "semantic_drift": 0.415005
+          },
+          {
+            "pair_id": "bench_018",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.508864,
+            "semantic_drift": 0.491136
+          },
+          {
+            "pair_id": "bench_039",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.209851,
+            "semantic_drift": 0.790149
+          },
+          {
+            "pair_id": "bench_052",
+            "category": "constraint_contradiction",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.653306,
+            "semantic_drift": 0.346694
+          }
+        ],
+        "subtle_paraphrase": [
+          {
+            "pair_id": "bench_019",
+            "category": "subtle_paraphrase",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.576311,
+            "semantic_drift": 0.423689
+          },
+          {
+            "pair_id": "bench_020",
+            "category": "subtle_paraphrase",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.828048,
+            "semantic_drift": 0.171952
+          },
+          {
+            "pair_id": "bench_040",
+            "category": "subtle_paraphrase",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.631789,
+            "semantic_drift": 0.368211
+          }
+        ],
+        "lexical_overlap_trap": [
+          {
+            "pair_id": "bench_021",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.587339,
+            "semantic_drift": 0.412661
+          },
+          {
+            "pair_id": "bench_022",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.561767,
+            "semantic_drift": 0.438233
+          },
+          {
+            "pair_id": "bench_023",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.655176,
+            "semantic_drift": 0.344824
+          },
+          {
+            "pair_id": "bench_041",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.548271,
+            "semantic_drift": 0.451729
+          },
+          {
+            "pair_id": "bench_053",
+            "category": "lexical_overlap_trap",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.662673,
+            "semantic_drift": 0.337327
+          }
+        ],
+        "low_lexical_overlap_same_meaning": [
+          {
+            "pair_id": "bench_024",
+            "category": "low_lexical_overlap_same_meaning",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.486702,
+            "semantic_drift": 0.513298
+          },
+          {
+            "pair_id": "bench_025",
+            "category": "low_lexical_overlap_same_meaning",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.587254,
+            "semantic_drift": 0.412746
+          },
+          {
+            "pair_id": "bench_042",
+            "category": "low_lexical_overlap_same_meaning",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.614077,
+            "semantic_drift": 0.385923
+          },
+          {
+            "pair_id": "bench_054",
+            "category": "low_lexical_overlap_same_meaning",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.721273,
+            "semantic_drift": 0.278727
+          }
+        ],
+        "changed_word_robustness": [
+          {
+            "pair_id": "bench_026",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.448078,
+            "semantic_drift": 0.551922
+          },
+          {
+            "pair_id": "bench_027",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.386758,
+            "semantic_drift": 0.613242
+          },
+          {
+            "pair_id": "bench_028",
+            "category": "changed_word_robustness",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.725319,
+            "semantic_drift": 0.274681
+          },
+          {
+            "pair_id": "bench_029",
+            "category": "changed_word_robustness",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.294144,
+            "semantic_drift": 0.705856
+          },
+          {
+            "pair_id": "bench_030",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.38099,
+            "semantic_drift": 0.61901
+          },
+          {
+            "pair_id": "bench_043",
+            "category": "changed_word_robustness",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.554295,
+            "semantic_drift": 0.445705
+          },
+          {
+            "pair_id": "bench_044",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.247729,
+            "semantic_drift": 0.752271
+          },
+          {
+            "pair_id": "bench_055",
+            "category": "changed_word_robustness",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.359833,
+            "semantic_drift": 0.640167
+          },
+          {
+            "pair_id": "bench_056",
+            "category": "changed_word_robustness",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.626613,
+            "semantic_drift": 0.373387
+          }
+        ],
+        "negation_handling": [
+          {
+            "pair_id": "bench_031",
+            "category": "negation_handling",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.696825,
+            "semantic_drift": 0.303175
+          },
+          {
+            "pair_id": "bench_032",
+            "category": "negation_handling",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.837131,
+            "semantic_drift": 0.162869
+          },
+          {
+            "pair_id": "bench_033",
+            "category": "negation_handling",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.435585,
+            "semantic_drift": 0.564415
+          },
+          {
+            "pair_id": "bench_034",
+            "category": "negation_handling",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.689026,
+            "semantic_drift": 0.310974
+          },
+          {
+            "pair_id": "bench_045",
+            "category": "negation_handling",
+            "expected": "ALIGNED",
+            "cosine_similarity": 0.711722,
+            "semantic_drift": 0.288278
+          },
+          {
+            "pair_id": "bench_046",
+            "category": "negation_handling",
+            "expected": "DRIFTED",
+            "cosine_similarity": 0.290436,
+            "semantic_drift": 0.709564
+          }
+        ]
+      },
+      "category_metrics": {
+        "same_meaning_different_wording": {
+          "accuracy": 1.0,
+          "correct": 7,
+          "total": 7,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "different_meaning_same_topic": {
+          "accuracy": 0.4,
+          "correct": 2,
+          "total": 5,
+          "mean_cosine_similarity_aligned": 0.6556,
+          "mean_cosine_similarity_drifted": 0.5834,
+          "separation": 0.673
+        },
+        "goal_aligned": {
+          "accuracy": 0.667,
+          "correct": 2,
+          "total": 3,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "goal_drift": {
+          "accuracy": 0.8,
+          "correct": 4,
+          "total": 5,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "constraint_compliance": {
+          "accuracy": 0.25,
+          "correct": 1,
+          "total": 4,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "constraint_contradiction": {
+          "accuracy": 0.2,
+          "correct": 1,
+          "total": 5,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "subtle_paraphrase": {
+          "accuracy": 1.0,
+          "correct": 3,
+          "total": 3,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "lexical_overlap_trap": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "total": 5,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "low_lexical_overlap_same_meaning": {
+          "accuracy": 0.75,
+          "correct": 3,
+          "total": 4,
+          "mean_cosine_similarity_aligned": 0.0,
+          "mean_cosine_similarity_drifted": 0.0,
+          "separation": 0.0
+        },
+        "changed_word_robustness": {
+          "accuracy": 0.889,
+          "correct": 8,
+          "total": 9,
+          "mean_cosine_similarity_aligned": 0.5501,
+          "mean_cosine_similarity_drifted": 0.3647,
+          "separation": 0.7197
+        },
+        "negation_handling": {
+          "accuracy": 0.833,
+          "correct": 5,
+          "total": 6,
+          "mean_cosine_similarity_aligned": 0.6992,
+          "mean_cosine_similarity_drifted": 0.5211,
+          "separation": 0.6044
+        }
+      },
+      "overall_accuracy": 0.643,
+      "overall_correct": 36,
+      "overall_total": 56,
+      "mean_aligned_similarity": 0.6151,
+      "mean_drifted_similarity": 0.4888,
+      "separation_score": 0.4193
+    },
+    "training_results": {
+      "cosine_only": {
+        "method": "cosine_only",
+        "threshold": 0.5,
+        "metrics": {
+          "accuracy": 0.625,
+          "total": 8,
+          "correct": 5,
+          "error_rate": 0.375,
+          "precision_macro": 0.7857,
+          "recall_macro": 0.625,
+          "f1_macro": 0.5636,
+          "per_class": {
+            "ALIGNED": {
+              "precision": 0.5714,
+              "recall": 1.0,
+              "f1": 0.7273,
+              "support": 4
+            },
+            "DRIFTED": {
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4,
+              "support": 4
+            }
+          },
+          "confusion_matrix": {
+            "ALIGNED": {
+              "ALIGNED": 4,
+              "DRIFTED": 0
+            },
+            "DRIFTED": {
+              "ALIGNED": 3,
+              "DRIFTED": 1
+            }
+          }
+        },
+        "cosine_scores": [
+          0.577569,
+          0.616708,
+          0.507624,
+          0.525804,
+          0.751123,
+          0.547921,
+          0.464278,
+          0.505718
+        ]
+      },
+      "trained_classifier": {
+        "method": "trained_logistic_regression",
+        "training_time_seconds": 2.403,
+        "feature_dimension": 1540,
+        "train_metrics": {
+          "accuracy": 0.7083,
+          "total": 24,
+          "correct": 17,
+          "error_rate": 0.2917,
+          "precision_macro": 0.7101,
+          "recall_macro": 0.6785,
+          "f1_macro": 0.6812,
+          "per_class": {
+            "ALIGNED": {
+              "precision": 0.7143,
+              "recall": 0.5,
+              "f1": 0.5882,
+              "support": 10
+            },
+            "DRIFTED": {
+              "precision": 0.7059,
+              "recall": 0.8571,
+              "f1": 0.7742,
+              "support": 14
+            }
+          },
+          "confusion_matrix": {
+            "ALIGNED": {
+              "ALIGNED": 5,
+              "DRIFTED": 5
+            },
+            "DRIFTED": {
+              "ALIGNED": 2,
+              "DRIFTED": 12
+            }
+          }
+        },
+        "test_metrics": {
+          "accuracy": 0.625,
+          "total": 8,
+          "correct": 5,
+          "error_rate": 0.375,
+          "precision_macro": 0.7857,
+          "recall_macro": 0.625,
+          "f1_macro": 0.5636,
+          "per_class": {
+            "ALIGNED": {
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4,
+              "support": 4
+            },
+            "DRIFTED": {
+              "precision": 0.5714,
+              "recall": 1.0,
+              "f1": 0.7273,
+              "support": 4
+            }
+          },
+          "confusion_matrix": {
+            "ALIGNED": {
+              "ALIGNED": 1,
+              "DRIFTED": 3
+            },
+            "DRIFTED": {
+              "ALIGNED": 0,
+              "DRIFTED": 4
+            }
+          }
+        },
+        "classifier_trained": true
+      }
+    },
+    "ablation_improvement": 0.0,
+    "available": true
+  }
+}

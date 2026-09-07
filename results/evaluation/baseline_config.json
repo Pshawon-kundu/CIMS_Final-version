@@ -27,8 +27,8 @@
         "instructions"
       ],
       "trusted_sources": [
-        "user",
-        "self"
+        "self",
+        "user"
       ]
     },
     "planning_probe": {

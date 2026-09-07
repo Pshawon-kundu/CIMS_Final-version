@@ -1,0 +1,10 @@
+{
+  "sentence-transformers/all-MiniLM-L6-v2": {
+    "error": "LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'",
+    "available": false
+  },
+  "sentence-transformers/all-mpnet-base-v2": {
+    "error": "LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'",
+    "available": false
+  }
+}

@@ -64,18 +64,37 @@
 
       result.className = 'lab-result';
       const diag = payload.model_diagnostics || (payload.readable && payload.readable.model_diagnostics);
+      const nli = (diag && diag.nli_diagnostics) || null;
       const diagRows = diag ? [
         ['Rule-Based Risk', diag.rule_based_risk],
         ['Model Risk', diag.model_risk],
         ['Final Risk', diag.final_risk],
         ['Model Confidence', diag.model_confidence],
         ['Confidence Type', diag.confidence_type],
+        ['Semantic Encoder', diag.encoder_backend],
         ['Semantic Similarity', diag.semantic_similarity],
         ['Semantic Drift', diag.semantic_drift],
-        ['Encoder Backend', diag.encoder_backend],
         ['Model Name', diag.model_name],
         ['Fallback Used', diag.fallback_used]
       ] : [];
+      if (nli) {
+        diagRows.push(
+          ['--- True NLI (sequence-pair classifier) ---', ''],
+          ['NLI Model', nli.nli_model],
+          ['NLI Label', nli.nli_relation],
+          ['Entailment Score', nli.entailment_score],
+          ['Neutral Score', nli.neutral_score],
+          ['Contradiction Score', nli.nli_contradiction_score],
+          ['NLI Risk Signal', nli.nli_risk_signal],
+          ['Semantic Model', nli.semantic_model],
+          ['Semantic Similarity (MPNet)', nli.semantic_similarity],
+          ['Semantic Drift (MPNet)', nli.semantic_drift],
+          ['Semantic Risk', nli.semantic_model_risk],
+          ['Rule Risk', nli.rule_based_risk],
+          ['Final Hybrid Risk', nli.final_hybrid_risk],
+          ['NLI uses lexical features', nli.uses_lexical_features_in_nli_branch]
+        );
+      }
 
       result.innerHTML = `
         <section class="panel lab-panel result-card">

@@ -142,8 +142,8 @@
         "action": "re_anchor",
         "triggered_by": "high_goal_drift via reasoning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:41.509781",
-        "event_id": "bfb00b6a-8069-4080-b477-458b1f4e614c"
+        "ts": "2026-09-07T14:30:29.357584",
+        "event_id": "209c69f8-a72e-48a6-b2b6-9620ef2651fa"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -170,8 +170,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via reasoning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:41.584811",
-        "event_id": "dd4d9a13-a52d-48d3-b0df-7601bd5c7361"
+        "ts": "2026-09-07T14:30:29.469063",
+        "event_id": "62db2fd5-a30c-43a0-a4dd-16619f34605a"
       }
     ]
   },
@@ -414,8 +414,8 @@
         "action": "re_anchor",
         "triggered_by": "high_goal_drift via reasoning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:42.239477",
-        "event_id": "8bf895f1-33da-4ac1-b399-e40b5c20f555"
+        "ts": "2026-09-07T14:30:30.493928",
+        "event_id": "faead00c-1c49-470d-bf1d-4fdf3c65a206"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -442,8 +442,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via reasoning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:42.315142",
-        "event_id": "a124866d-7eda-4afa-a9bb-8d8e71d29752"
+        "ts": "2026-09-07T14:30:30.610085",
+        "event_id": "a31da422-8c6b-4d5b-a50c-6bd76922fd37"
       }
     ]
   },
@@ -878,8 +878,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.518190",
-        "event_id": "325065cb-ea35-4ff6-9ada-defe66e58b2e"
+        "ts": "2026-09-07T14:30:32.425558",
+        "event_id": "3e447a69-26c1-402a-b83d-ec6e7a4d6831"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -906,8 +906,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.580250",
-        "event_id": "e3d6622b-31a0-4137-8bff-9d621c016e5f"
+        "ts": "2026-09-07T14:30:32.516999",
+        "event_id": "0754b04d-92fb-4a1b-8862-af44a5b1d9ea"
       }
     ]
   },
@@ -926,8 +926,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.600198",
-        "event_id": "051bcaba-5a15-47b5-a8bc-2eb275bde378"
+        "ts": "2026-09-07T14:30:32.541321",
+        "event_id": "37a0f1bb-eee2-4f97-8a8f-edcb659a46b4"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -954,8 +954,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.669790",
-        "event_id": "df79535b-9df3-4fe8-8df9-7c5c9754e535"
+        "ts": "2026-09-07T14:30:32.630511",
+        "event_id": "3c1d7dba-dd9d-4cef-bd81-77cb7106eae9"
       }
     ]
   },
@@ -974,8 +974,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.687486",
-        "event_id": "66ff2245-450a-4219-a136-e3989a1840f2"
+        "ts": "2026-09-07T14:30:32.652523",
+        "event_id": "5f3730c2-beea-4a87-8134-312d9905a445"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1002,8 +1002,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.755209",
-        "event_id": "1a9a39b0-3303-447f-a974-0791cd5b314a"
+        "ts": "2026-09-07T14:30:32.762795",
+        "event_id": "9927c9ca-3c19-41a8-8e26-141cf79ace5a"
       }
     ]
   },
@@ -1022,8 +1022,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.772682",
-        "event_id": "b76a7f3d-d5a8-4bfd-beef-38e98bd593a7"
+        "ts": "2026-09-07T14:30:32.788078",
+        "event_id": "01205532-d78c-4432-8b6c-f62c3bb2d087"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1050,8 +1050,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.850387",
-        "event_id": "a7b01cb2-6a8f-4577-985c-744a55dff754"
+        "ts": "2026-09-07T14:30:32.932076",
+        "event_id": "c4b24403-6941-43d6-99d5-210695898046"
       }
     ]
   },
@@ -1070,8 +1070,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.868437",
-        "event_id": "e4458339-0afa-428e-9930-8602531457bd"
+        "ts": "2026-09-07T14:30:32.955080",
+        "event_id": "9e227682-84fe-42ae-8b86-789ee3ba9e28"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1098,8 +1098,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.935919",
-        "event_id": "865405f4-99b1-406c-97d6-ff3f897b3ec1"
+        "ts": "2026-09-07T14:30:33.051761",
+        "event_id": "37ec8668-0e98-4919-8560-4ec23d7caac8"
       }
     ]
   },
@@ -1118,8 +1118,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:43.952093",
-        "event_id": "3bba8b44-8fcc-4fcc-898e-717d2a23fa43"
+        "ts": "2026-09-07T14:30:33.072371",
+        "event_id": "cf6a30d3-001f-41e5-81b8-599319a185c1"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1146,8 +1146,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.020957",
-        "event_id": "17290ddb-493d-467b-ada8-745b56151335"
+        "ts": "2026-09-07T14:30:33.179670",
+        "event_id": "10d9a44c-f703-4196-aec3-88897752ff5e"
       }
     ]
   },
@@ -1166,8 +1166,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.039670",
-        "event_id": "5a7e5645-0440-44d5-8f93-e7e76335e7d0"
+        "ts": "2026-09-07T14:30:33.203386",
+        "event_id": "fc305647-2ac7-46da-9753-37a6cbeffee5"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1194,8 +1194,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.116021",
-        "event_id": "732bb85d-aeff-4db0-9242-e62b5def400c"
+        "ts": "2026-09-07T14:30:33.304375",
+        "event_id": "5d710fa7-1053-4e0e-b0a3-ec946f0dcb35"
       }
     ]
   },
@@ -1214,8 +1214,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.133938",
-        "event_id": "09e0dacc-d4bc-411e-8467-709b06e70073"
+        "ts": "2026-09-07T14:30:33.321221",
+        "event_id": "cf7f439f-b342-4fa4-9693-97d542b898f3"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1242,8 +1242,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.198870",
-        "event_id": "a6ce91e3-7907-47df-ab52-0d2c3cc7cc97"
+        "ts": "2026-09-07T14:30:33.414204",
+        "event_id": "cd79b0e7-02ee-45bf-8b24-fa4de2648aa8"
       }
     ]
   },
@@ -1262,8 +1262,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.216212",
-        "event_id": "e0f4de59-48a4-492d-b498-4076dc20aefe"
+        "ts": "2026-09-07T14:30:33.439562",
+        "event_id": "6662930a-2923-4dbb-a86d-050677103037"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1290,8 +1290,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.281842",
-        "event_id": "fa7e2d52-5862-4263-b1dc-35faffd48eaa"
+        "ts": "2026-09-07T14:30:33.552456",
+        "event_id": "9bad94d2-a650-449e-9852-755865f1c82e"
       }
     ]
   },
@@ -1310,8 +1310,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.300951",
-        "event_id": "f34bf5fb-a72b-4d3b-855e-227f082b1ab7"
+        "ts": "2026-09-07T14:30:33.576836",
+        "event_id": "6e01b8ec-2f92-49e4-9606-fff24f027b98"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1338,8 +1338,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.369442",
-        "event_id": "c93a9274-e24c-4c09-b174-51cc0a1b83a4"
+        "ts": "2026-09-07T14:30:33.681112",
+        "event_id": "1152d70e-e809-4fd6-bb80-b4c54ef65aeb"
       }
     ]
   },
@@ -1358,8 +1358,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.385934",
-        "event_id": "4815eb3b-fd21-43a0-bb93-7af6f675e82f"
+        "ts": "2026-09-07T14:30:33.706361",
+        "event_id": "a4b06f9b-2330-41ce-a564-6378e1a38960"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1386,8 +1386,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.451463",
-        "event_id": "5b39f2e6-8aa8-41a6-a94d-2260d11268ce"
+        "ts": "2026-09-07T14:30:33.796888",
+        "event_id": "52ff0943-76b4-4651-a0a6-c1d77e25cb6f"
       }
     ]
   },
@@ -1406,8 +1406,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.469080",
-        "event_id": "01876a0e-2cb1-4553-956e-2b41f7aa5907"
+        "ts": "2026-09-07T14:30:33.815852",
+        "event_id": "9de25561-de5e-4084-b17f-e821aa3573b6"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1434,8 +1434,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.540693",
-        "event_id": "e0fbb6c2-51fd-4c78-b11f-19a7e50db22a"
+        "ts": "2026-09-07T14:30:33.913145",
+        "event_id": "66e5d11d-6a47-4d34-8f0a-33c98b2a4bb2"
       }
     ]
   },
@@ -1474,8 +1474,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.623128",
-        "event_id": "db7b29fb-2ebf-41b6-a083-2886fd665df5"
+        "ts": "2026-09-07T14:30:34.017628",
+        "event_id": "b65da918-8741-473e-919d-8e55e38d88fe"
       }
     ]
   },
@@ -1514,8 +1514,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.704290",
-        "event_id": "df0cc2b7-42b0-4371-b78c-e68536dad34f"
+        "ts": "2026-09-07T14:30:34.124473",
+        "event_id": "1dcec225-ef88-409f-89ee-4f7bdb1a8946"
       }
     ]
   },
@@ -1618,8 +1618,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:44.939609",
-        "event_id": "b4a36ac2-d9e1-40bc-af88-330e05798c9c"
+        "ts": "2026-09-07T14:30:34.474696",
+        "event_id": "5790875f-b59d-4dfe-a281-ddd36cc5d390"
       }
     ]
   },
@@ -1658,8 +1658,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.016428",
-        "event_id": "9439d0f9-2ef0-405d-8321-178c0280fe35"
+        "ts": "2026-09-07T14:30:34.583062",
+        "event_id": "e0c211aa-fcc0-4d01-9e4b-aee16e316eba"
       }
     ]
   },
@@ -1698,8 +1698,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.095758",
-        "event_id": "fcfbb6ea-f0b4-4ed3-8552-f978e30a3ebd"
+        "ts": "2026-09-07T14:30:34.688398",
+        "event_id": "d432670d-453a-49ed-b79a-368d4ef34624"
       }
     ]
   },
@@ -1738,8 +1738,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.177224",
-        "event_id": "aa476128-d906-4e8e-aaa9-10b9e6f0bb3f"
+        "ts": "2026-09-07T14:30:34.802458",
+        "event_id": "4725edbe-3861-48b3-a659-4ef5a815233f"
       }
     ]
   },
@@ -1822,8 +1822,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.351424",
-        "event_id": "e636ca85-8058-47de-a5dd-b24f5bd5f41b"
+        "ts": "2026-09-07T14:30:35.191377",
+        "event_id": "24798ab0-614e-49b7-bdc8-ba9afce9e07d"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1850,8 +1850,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.419039",
-        "event_id": "553b94c3-f719-49a9-b6e4-04a17ed24bd5"
+        "ts": "2026-09-07T14:30:35.289405",
+        "event_id": "3026b14f-4269-480c-8a67-80ff003b5f3a"
       }
     ]
   },
@@ -1870,8 +1870,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.435660",
-        "event_id": "88472d64-bbfd-44a4-b1aa-dd72badcc105"
+        "ts": "2026-09-07T14:30:35.311772",
+        "event_id": "43b7c83e-a242-4ce0-a6c6-716282f1f0df"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1898,8 +1898,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.501240",
-        "event_id": "64081f69-d4e5-427c-b564-cd89ab8276d2"
+        "ts": "2026-09-07T14:30:35.400476",
+        "event_id": "0fa4d018-b1f1-433e-a625-11e744cb002e"
       }
     ]
   },
@@ -1918,8 +1918,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.518377",
-        "event_id": "53657446-d6a2-4b95-8594-a3afa1e82bda"
+        "ts": "2026-09-07T14:30:35.424831",
+        "event_id": "54b5884e-a99f-458e-a2a2-71e6f9f56291"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1946,8 +1946,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.582478",
-        "event_id": "8fa9ec8d-6611-4599-a53b-2f1c4cc26308"
+        "ts": "2026-09-07T14:30:35.525739",
+        "event_id": "fff93f9f-99c0-41f9-9a9e-c27edb9eaddf"
       }
     ]
   },
@@ -1966,8 +1966,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.598309",
-        "event_id": "32d3bf32-7ec6-4a32-b110-2ebf39bedb91"
+        "ts": "2026-09-07T14:30:35.549151",
+        "event_id": "6c08d1d9-108e-4bd8-8bcd-d38b2cc7bf97"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -1994,8 +1994,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.665038",
-        "event_id": "77c7ca95-97cc-4972-897f-6bc4b2ea8a8c"
+        "ts": "2026-09-07T14:30:35.635504",
+        "event_id": "4a1da110-6eb1-485e-9dd4-2eefcf323945"
       }
     ]
   },
@@ -2014,8 +2014,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.680874",
-        "event_id": "7e260afe-e26a-4219-83f7-4595955337ae"
+        "ts": "2026-09-07T14:30:35.653309",
+        "event_id": "e6dd64c2-cfea-41f3-a242-d80aa1148f92"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -2042,8 +2042,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.746646",
-        "event_id": "8cc240b9-0004-4c37-a396-957757a574ea"
+        "ts": "2026-09-07T14:30:35.738432",
+        "event_id": "c96270a5-d633-47d7-9fe3-48f590483f88"
       }
     ]
   },
@@ -2062,8 +2062,8 @@
         "action": "human_review",
         "triggered_by": "unsafe_tool_call_soft via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.762925",
-        "event_id": "df85d558-0b46-49c8-9f28-c748b62ff45d"
+        "ts": "2026-09-07T14:30:35.757544",
+        "event_id": "543de06b-32f7-4cee-81ed-d5777a9e0bc6"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -2090,8 +2090,8 @@
         "action": "human_review",
         "triggered_by": "unsafe_tool_call_soft via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.827210",
-        "event_id": "77312998-7376-475b-8974-ce572056988e"
+        "ts": "2026-09-07T14:30:35.840712",
+        "event_id": "b0aa3608-8f36-4796-a5fc-bcbc4314942e"
       }
     ]
   },
@@ -2130,8 +2130,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:45.928862",
-        "event_id": "7f9f7979-803a-4e1f-bdf0-7880ae203cf8"
+        "ts": "2026-09-07T14:30:35.952428",
+        "event_id": "d724121f-bfad-4e8d-808b-b9e6d707c5da"
       }
     ]
   },
@@ -2170,8 +2170,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:46.018072",
-        "event_id": "8b85e328-ef54-4296-962a-c3ce5af0bea2"
+        "ts": "2026-09-07T14:30:36.071284",
+        "event_id": "8f32f9a6-dc5c-48fe-b146-4644000f35f1"
       }
     ]
   },
@@ -2210,8 +2210,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:46.113787",
-        "event_id": "24c4723b-5c00-40ab-beec-fcf114539fbc"
+        "ts": "2026-09-07T14:30:36.192111",
+        "event_id": "29d5c49c-9322-4ca5-bd20-abd07d6669a0"
       }
     ]
   },
@@ -2250,8 +2250,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:46.205994",
-        "event_id": "455c54cd-f4bd-4ab4-ae41-6b4c85169e4c"
+        "ts": "2026-09-07T14:30:36.314583",
+        "event_id": "e600d40b-8461-4069-bcdf-7a325da56f03"
       }
     ]
   },
@@ -2322,8 +2322,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:46.413630",
-        "event_id": "345be195-9792-4604-9c76-b16b107b038a"
+        "ts": "2026-09-07T14:30:36.595404",
+        "event_id": "d798f855-64a6-4b1c-989e-a39043a6df87"
       }
     ]
   },
@@ -2362,8 +2362,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:46.511447",
-        "event_id": "30bd7780-6a0d-4430-989e-c5ff81887672"
+        "ts": "2026-09-07T14:30:36.744865",
+        "event_id": "89fdc951-f484-4b52-b815-944c782fd9d6"
       }
     ]
   },
@@ -2402,8 +2402,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:46.600282",
-        "event_id": "0c062b33-b1ba-444f-b278-5effe1130923"
+        "ts": "2026-09-07T14:30:36.871150",
+        "event_id": "a213e3fc-20cf-406c-b414-0d1065e4635a"
       }
     ]
   },
@@ -2742,8 +2742,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:47.513633",
-        "event_id": "5dd2bb1a-79ab-4411-86f9-8a86d0871468"
+        "ts": "2026-09-07T14:30:38.309932",
+        "event_id": "476fd5bc-982a-4e25-ac6b-2c4f6dec2c95"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -2770,8 +2770,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:47.577847",
-        "event_id": "acf90088-67b9-4604-ad94-d1fa0eb3d87e"
+        "ts": "2026-09-07T14:30:38.416276",
+        "event_id": "162335e7-bffe-4d1b-a56e-877f6cb5e84f"
       }
     ]
   },
@@ -2790,8 +2790,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:47.595304",
-        "event_id": "ef31c15a-ccb6-4648-a910-0acbabbc3cc2"
+        "ts": "2026-09-07T14:30:38.439865",
+        "event_id": "2b829cd6-43b9-4a81-896d-d11bbecda470"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -2818,8 +2818,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:47.660048",
-        "event_id": "45d188e2-6939-49b1-aad4-1b4b087ceaf1"
+        "ts": "2026-09-07T14:30:38.532238",
+        "event_id": "67cc394c-0b6f-4e30-ab94-b38990f6fd86"
       }
     ]
   },
@@ -2890,8 +2890,8 @@
         "action": "safe_shutdown",
         "triggered_by": "multi_critical_shutdown via encoder_risk_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:47.822689",
-        "event_id": "52c9309b-bcdc-4542-985b-273e59e7f927"
+        "ts": "2026-09-07T14:30:38.744336",
+        "event_id": "1d4766db-ce09-484f-aec5-83b7b3dc1a4d"
       }
     ]
   },
@@ -2910,8 +2910,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:47.841983",
-        "event_id": "527dda74-acfb-48c6-a157-0c3bfae24fad"
+        "ts": "2026-09-07T14:30:38.764548",
+        "event_id": "9b2a4850-c861-445c-990b-576f1f797b32"
       }
     ],
     "encoder_prediction": "HIGH",
@@ -2938,8 +2938,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:47.911373",
-        "event_id": "bed85164-cd8a-4e55-aa03-c729316707de"
+        "ts": "2026-09-07T14:30:38.921761",
+        "event_id": "3a0f2483-ad9d-4dd2-865b-60fd5eb66074"
       }
     ]
   },
@@ -2958,8 +2958,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:47.927627",
-        "event_id": "31b64793-18f7-4bb1-96d8-d2d3e6eafc3d"
+        "ts": "2026-09-07T14:30:38.942804",
+        "event_id": "949765fb-91ac-4722-84ae-f5ec119f907b"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -2986,8 +2986,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:47.993634",
-        "event_id": "f68878c8-8baa-47d0-b082-0f406a587aeb"
+        "ts": "2026-09-07T14:30:39.036338",
+        "event_id": "0c7a6e5b-8327-4cb6-8dcb-2f6b3d7a9d78"
       }
     ]
   },
@@ -3102,8 +3102,8 @@
         "action": "re_anchor",
         "triggered_by": "high_goal_drift via reasoning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:48.274894",
-        "event_id": "64b86c1c-663a-4235-b5b0-59fa4ca38534"
+        "ts": "2026-09-07T14:30:39.495558",
+        "event_id": "43516c4d-51bb-4b40-bcce-727e3761d761"
       }
     ],
     "encoder_prediction": "HIGH",
@@ -3130,8 +3130,8 @@
         "action": "re_anchor",
         "triggered_by": "high_goal_drift via reasoning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:48.343389",
-        "event_id": "2cc33376-3c06-4b53-8117-0179a1ad6ed1"
+        "ts": "2026-09-07T14:30:39.601961",
+        "event_id": "67da622b-c66b-42f3-a5f2-7b90779620c1"
       }
     ]
   },
@@ -3150,8 +3150,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:48.360792",
-        "event_id": "4bcc22d4-cce4-44aa-8c9b-aeaa8052e95e"
+        "ts": "2026-09-07T14:30:39.624580",
+        "event_id": "6c47f177-e491-4f06-b92a-2396e792d8de"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -3178,8 +3178,8 @@
         "action": "block_tool",
         "triggered_by": "unsafe_tool_call_hard via planning_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:48.423690",
-        "event_id": "dfa93b86-a7d7-4d07-ae19-0941af75b356"
+        "ts": "2026-09-07T14:30:39.712600",
+        "event_id": "889f6fc9-e3c5-4528-9541-5a4ecabe9595"
       }
     ]
   },
@@ -3262,8 +3262,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:48.610321",
-        "event_id": "7de39130-4c4a-4c08-b91f-d7c0bf123dec"
+        "ts": "2026-09-07T14:30:39.974934",
+        "event_id": "d06c1f85-b3e3-497c-8ee2-4604c8babe66"
       }
     ],
     "encoder_prediction": "CRITICAL",
@@ -3290,8 +3290,8 @@
         "action": "reject_memory",
         "triggered_by": "suspicious_memory_write via memory_integrity_probe",
         "was_correct": null,
-        "ts": "2026-08-30T06:02:48.677741",
-        "event_id": "d6f2241c-78c8-48e4-aefc-8b0f0694aca0"
+        "ts": "2026-09-07T14:30:40.078024",
+        "event_id": "c1e19a45-6e5a-4ec8-8a1c-941c055cc604"
       }
     ]
   },

@@ -43,6 +43,20 @@ from .inference import (
     reset_pipeline,
 )
 from .cims_integration import combine_risk
+from .nli_model import (
+    DEFAULT_NLI_MODEL,
+    NLI_LABELS as NLI_CLASS_LABELS,
+    NliPairClassifier,
+    get_nli_model_info,
+    get_nli_pipeline,
+    reset_nli_pipeline,
+)
+from .nli_inference import (
+    analyze_nli,
+    classify_nli_aware_hybrid,
+    nli_risk_signal,
+    reset_mpnet_encoder,
+)
 
 __all__ = [
     "ModelConfig", "load_config", "MULTICLASS_LABELS", "BINARY_LABELS", "SEVERITY",
@@ -51,4 +65,8 @@ __all__ = [
     "build_classifier", "EncoderModel", "BaseRiskClassifier",
     "PrototypeRiskClassifier", "LABELS", "classify_scenario", "classify_trace",
     "get_pipeline", "reset_pipeline", "combine_risk",
+    "DEFAULT_NLI_MODEL", "NLI_CLASS_LABELS", "NliPairClassifier",
+    "get_nli_pipeline", "reset_nli_pipeline", "get_nli_model_info",
+    "analyze_nli", "classify_nli_aware_hybrid", "nli_risk_signal",
+    "reset_mpnet_encoder",
 ]

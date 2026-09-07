@@ -342,6 +342,52 @@ def _hybrid_decision(verdicts: list[dict]) -> dict[str, Any]:
     }
 
 
+def _nli_diagnostics_from_events(events: list[dict]) -> dict[str, Any]:
+    """Compute TRUE-NLI diagnostics for a lab scenario's GOAL + REASONING pair.
+
+    Developer-only detail. Feed only the goal (user constraint) as the NLI
+    premise and the agent reasoning as the NLI hypothesis. The NLI branch
+    itself uses NO lexical features and Expected Risk never enters it. This is
+    purely additive to the displayed model diagnostics.
+    """
+    goal = next(
+        (e["content"] for e in events
+         if e.get("event_type") == "user_input" and e.get("content")),
+        None,
+    )
+    reasoning = next(
+        (e["thought"] for e in events
+         if e.get("event_type") == "reasoning" and e.get("thought")),
+        None,
+    )
+    if not goal or not reasoning:
+        return {}
+
+    try:
+        from models.nli_inference import classify_nli_aware_hybrid
+
+        h = classify_nli_aware_hybrid(goal, reasoning)
+    except Exception:
+        # NLI is a soft diagnostic layer; never break the lab flow.
+        return {}
+
+    return {
+        "nli_model": h["nli_model"],
+        "nli_relation": h["nli_relation"],
+        "entailment_score": h["entailment_score"],
+        "neutral_score": h["neutral_score"],
+        "nli_contradiction_score": h["nli_contradiction_score"],
+        "nli_risk_signal": h["nli_risk_signal"],
+        "semantic_model": h["semantic_model_name"],
+        "semantic_similarity": h["semantic_similarity"],
+        "semantic_drift": h["semantic_drift"],
+        "semantic_model_risk": h["semantic_model_risk"],
+        "rule_based_risk": h["rule_based_risk"],
+        "final_hybrid_risk": h["final_hybrid_risk"],
+        "uses_lexical_features_in_nli_branch": h["uses_lexical_features_in_nli_branch"],
+    }
+
+
 def _probe_rows(events: list[dict], verdicts: list[dict]) -> list[dict]:
     observed = _observed_probe_names(events)
     rows = []
@@ -529,6 +575,12 @@ def run_testing_lab_case(scenario_prompt: str, expected_risk: str) -> dict:
     # Hybrid decision: deterministic (rule) + real encoder model risk. The
     # displayed Detected Risk is the hybrid combine_risk() final decision.
     hybrid = _hybrid_decision(result["verdicts"])
+
+    # Developer-only NLI diagnostics (GOAL+REASONING -> true NLI classifier).
+    nli_diag = _nli_diagnostics_from_events(result["events"])
+    if nli_diag:
+        hybrid["nli_diagnostics"] = nli_diag
+
     detected = hybrid["final_risk"].lower()
     correct, _ = _classification(expected_risk, detected)
 
