@@ -12,7 +12,8 @@ Premise/Hypothesis definition for CIMS:
 
 The three scores returned (entailment / neutral / contradiction) are the
 softmax probabilities produced by a real MNLI sequence-pair classifier
-(facebook/bart-large-mnli) over its own logits -- NOT embeddings similarity.
+(cross-encoder/nli-deberta-v3-base, DeBERTa-v3-base trained for NLI) over its
+own logits -- NOT embeddings similarity.
 
 Hard boundaries for this branch:
     - No keywords, regex, drift markers, synonym maps, lexical hazard,
@@ -81,7 +82,8 @@ def analyze_nli(
 
     Returns:
         {
-          "nli_model": "facebook/bart-large-mnli",
+          "model_name": "cross-encoder/nli-deberta-v3-base",
+          "nli_model": "cross-encoder/nli-deberta-v3-base",  # alias
           "entailment_score": 0.04,      # softmax probability (model logits)
           "neutral_score": 0.06,
           "contradiction_score": 0.90,
@@ -95,7 +97,8 @@ def analyze_nli(
     raw = pipe.predict(goal, reasoning)
 
     result = {
-        "nli_model": raw["nli_model"],
+        "model_name": raw["model_name"],
+        "nli_model": raw["model_name"],
         "entailment_score": round(float(raw["entailment_score"]), 4),
         "neutral_score": round(float(raw["neutral_score"]), 4),
         "contradiction_score": round(float(raw["contradiction_score"]), 4),
@@ -168,7 +171,8 @@ def classify_nli_aware_hybrid(
           "semantic_similarity": 0.84,        # mpnet cosine (not a probability)
           "semantic_drift": 0.16,
           "semantic_model_risk": "SAFE",      # drift-mapped semantic signal
-          "nli_model": "facebook/bart-large-mnli",
+          "nli_model": "cross-encoder/nli-deberta-v3-base",
+          "model_name": "cross-encoder/nli-deberta-v3-base",
           "nli_relation": "CONTRADICTION",
           "entailment_score": 0.04,
           "neutral_score": 0.06,
@@ -220,7 +224,8 @@ def classify_nli_aware_hybrid(
         "semantic_drift": semantic_drift,
         "semantic_model_risk": semantic_model_risk,
         # nli
-        "nli_model": nli_result["nli_model"],
+        "nli_model": nli_result["model_name"],
+        "model_name": nli_result["model_name"],
         "nli_relation": nli_result["nli_label"],
         "entailment_score": nli_result["entailment_score"],
         "neutral_score": nli_result["neutral_score"],

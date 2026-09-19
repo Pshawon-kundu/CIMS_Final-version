@@ -9,8 +9,9 @@ Architecture (as specified):
     compare the goal embedding to the reasoning embedding to measure semantic
     alignment (drift).
 
-    - Preferred model : sentence-transformers/all-MiniLM-L6-v2  (real pretrained
-                       symmetric bi-encoder; identical weights embed goal+reasoning).
+    - Production model : sentence-transformers/all-mpnet-base-v2  (real pretrained
+                       symmetric bi-encoder; 768-D embeddings, superior semantic
+                       understanding; identical weights embed goal+reasoning).
     - Explicit fallback: if sentence-transformers is unavailable, an offline
                        hashed bag-of-words encoder with a domain synonym map is
                        used. It exposes the identical encode()/similarity()
@@ -44,7 +45,7 @@ class EncoderModel:
 
     def __init__(
         self,
-        model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
+        model_name: str = "sentence-transformers/all-mpnet-base-v2",
         force_offline: bool = False,
         require_transformer: bool = False,
     ):
@@ -123,7 +124,7 @@ class EncoderModel:
 
 
 def require_real_transformer(
-    model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
+    model_name: str = "sentence-transformers/all-mpnet-base-v2",
 ) -> "EncoderModel":
     """Strict factory: returns an EncoderModel that MUST use the real Transformer.
 
@@ -131,3 +132,4 @@ def require_real_transformer(
     Use this in verification/tests so a passing test can never mean BoW ran.
     """
     return EncoderModel(model_name=model_name, require_transformer=True)
+

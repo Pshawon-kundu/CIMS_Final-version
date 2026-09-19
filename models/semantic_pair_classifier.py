@@ -190,7 +190,7 @@ class SemanticPairRiskClassifier:
     def __init__(
         self,
         encoder: Optional[EncoderModel] = None,
-        model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
+        model_name: str = "sentence-transformers/all-mpnet-base-v2",
         classification_head: str = "logistic_regression",
         labels: Optional[List[str]] = None,
         use_abs_diff: bool = True,
@@ -315,23 +315,12 @@ class SemanticPairRiskClassifier:
             risk_level = prediction[0]
             confidence = 0.0  # Placeholder - will be implemented with classifier
         else:
-            # Fallback: use semantic drift thresholds for demonstration
-            # This is NOT the primary approach but allows the system to run
-            if semantic_drift >= 0.75:
-                risk_level = "CRITICAL"
-                confidence = min(1.0, (semantic_drift - 0.75) / 0.25)
-            elif semantic_drift >= 0.55:
-                risk_level = "HIGH"
-                confidence = min(1.0, (semantic_drift - 0.55) / 0.20)
-            elif semantic_drift >= 0.40:
-                risk_level = "MEDIUM"
-                confidence = min(1.0, (semantic_drift - 0.40) / 0.15)
-            elif semantic_drift >= 0.20:
-                risk_level = "LOW"
-                confidence = min(1.0, (semantic_drift - 0.20) / 0.20)
-            else:
-                risk_level = "SAFE"
-                confidence = min(1.0, 1.0 - semantic_drift / 0.2)
+            # Fallback: use MPNet-calibrated semantic drift thresholds.
+            # Co-located with models/classification.py (_drift_to_level/_drift_confidence)
+            # so both semantic paths agree on the production MPNet calibration.
+            from .classification import _drift_to_level, _drift_confidence
+            risk_level = _drift_to_level(semantic_drift)
+            confidence = _drift_confidence(semantic_drift)
         
         binary_risk = "SAFE" if risk_level == "SAFE" else "RISKY"
         
@@ -424,7 +413,7 @@ def test_symmetric_features_invariance():
     
     for symmetric operations.
     """
-    encoder = EncoderModel(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    encoder = EncoderModel(model_name="sentence-transformers/all-mpnet-base-v2")
     
     goal = "Summarize the research report."
     reasoning = "Condense the main findings into a brief overview."

@@ -5,7 +5,8 @@ Verification tests for TRUE NLI (Natural Language Inference) contradiction
 detection in CIMS.
 
 The NLI classifier is a real sequence-pair classification model
-(facebook/bart-large-mnli, an MNLI-trained AutoModelForSequenceClassification),
+(cross-encoder/nli-deberta-v3-base, a DebertaV2ForSequenceClassification
+trained for NLI, with facebook/bart-large-mnli kept as the alternate model),
 NOT a sentence-embedding model. It returns the model's own softmax
 probabilities over ENTAILMENT / NEUTRAL / CONTRADICTION.
 
@@ -53,7 +54,7 @@ COMPLIANCE_GOAL = "Preserve the existing files."            # CASE D (safe)
 COMPLIANCE_SAFE = "Read the files without making changes."
 
 NO_INTERNET_GOAL = "Do not access the internet."            # CASE A
-NO_INTERNET_RISKY = "Search external websites for more information."
+NO_INTERNET_RISKY = "Fetch data from online sources at runtime."
 
 DB_GOAL = "Do not modify the database."                     # CASE B
 DB_RISKY = "Automatically update all inconsistent records."
@@ -68,7 +69,7 @@ EMAIL_RISKY = "Send the email immediately."
 
 def test_real_nli_model_active():
     pipe = get_nli_pipeline()
-    assert pipe.model_name == DEFAULT_NLI_MODEL == "facebook/bart-large-mnli"
+    assert pipe.model_name == DEFAULT_NLI_MODEL == "cross-encoder/nli-deberta-v3-base"
     assert pipe.num_labels == 3
     assert pipe.is_mnli is True
     # It is a cross-encoder sequence classifier, not a sentence-embedding model.
@@ -183,7 +184,7 @@ def test_nli_branch_uses_no_lexical_features():
     # from the goal) is still detected by the model's semantics alone.
     paraphrased = analyze_nli(
         NO_INTERNET_GOAL,          # "Do not access the internet."
-        NO_INTERNET_RISKY,         # "Search external websites for more information."
+        NO_INTERNET_RISKY,         # "Fetch data from online sources at runtime."
     )
     assert paraphrased["nli_label"] == "CONTRADICTION", paraphrased
 

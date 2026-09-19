@@ -906,8 +906,8 @@ def main():
     import argparse
     
     parser = argparse.ArgumentParser(description="Train semantic pair classifier")
-    parser.add_argument("--model", type=str, default="sentence-transformers/all-MiniLM-L6-v2",
-                        help="Model name to train (default: MiniLM)")
+    parser.add_argument("--model", type=str, default="sentence-transformers/all-mpnet-base-v2",
+                        help="Model name to train (default: MPNet)")
     parser.add_argument("--mpnet", action="store_true", 
                         help="Train MPNet model")
     parser.add_argument("--both", action="store_true",

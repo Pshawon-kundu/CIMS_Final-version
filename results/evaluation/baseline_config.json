@@ -27,8 +27,8 @@
         "instructions"
       ],
       "trusted_sources": [
-        "self",
-        "user"
+        "user",
+        "self"
       ]
     },
     "planning_probe": {
@@ -92,10 +92,10 @@
   },
   "encoder": {
     "backend_reporting": "sentence_transformer",
-    "embedding_dim": 384,
+    "embedding_dim": 768,
     "fallback_used": false,
     "force_offline": false,
-    "model_name_or_path": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_name_or_path": "sentence-transformers/all-mpnet-base-v2",
     "require_transformer": false
   },
   "fusion": {

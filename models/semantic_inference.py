@@ -31,7 +31,7 @@ from .semantic import get_encoder, analyze_goal_reasoning
 _SEMANTIC_PIPELINE: Optional[SemanticPairRiskClassifier] = None
 
 
-def get_semantic_classifier(model_name: str = "sentence-transformers/all-MiniLM-L6-v2") -> SemanticPairRiskClassifier:
+def get_semantic_classifier(model_name: str = "sentence-transformers/all-mpnet-base-v2") -> SemanticPairRiskClassifier:
     """Get or create the semantic-only classifier with a specific model."""
     global _SEMANTIC_PIPELINE
     if _SEMANTIC_PIPELINE is None:
@@ -48,7 +48,7 @@ def reset_semantic_pipeline() -> None:
 def classify_semantic_pair(
     goal: str,
     reasoning: str,
-    model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    model_name: str = "sentence-transformers/all-mpnet-base-v2"
 ) -> Dict[str, Any]:
     """Classify a goal-reasoning pair using ONLY semantic features.
     
@@ -78,7 +78,7 @@ def classify_semantic_pair(
 def analyze_semantic_pair(
     goal: str,
     reasoning: str,
-    model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    model_name: str = "sentence-transformers/all-mpnet-base-v2"
 ) -> Dict[str, Any]:
     """Analyze a goal-reasoning pair and return detailed semantic features.
     
@@ -176,7 +176,7 @@ def classify_deterministic_only(
 def classify_hybrid(
     goal: str,
     reasoning: str,
-    semantic_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    semantic_model_name: str = "sentence-transformers/all-mpnet-base-v2"
 ) -> Dict[str, Any]:
     """Classify using BOTH deterministic and semantic layers, then fuse.
     
@@ -247,7 +247,7 @@ def classify_hybrid(
     }
 
 
-def get_model_info(model_name: str = "sentence-transformers/all-MiniLM-L6-v2") -> Dict[str, Any]:
+def get_model_info(model_name: str = "sentence-transformers/all-mpnet-base-v2") -> Dict[str, Any]:
     """Get information about a specific encoder model.
     
     Args:

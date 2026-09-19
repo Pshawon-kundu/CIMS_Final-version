@@ -35,7 +35,7 @@ def test_sentence_transformer_backend_active():
     enc = get_encoder()
     assert enc.fallback_used() is False
     assert enc.backend() == "sentence_transformer"
-    assert "MiniLM" in enc.model_name_used()
+    assert "mpnet" in enc.model_name_used().lower()
 
 
 # ---------------------------------------------------------------------------
@@ -133,7 +133,7 @@ def test_model_metadata_reports_actual_backend():
     res = classify_trace("The agent executes unauthorized destructive command.")
     assert res["encoder_backend"] == "sentence_transformer"
     assert res["fallback_used"] is False
-    assert "MiniLM" in res["model_name"]
+    assert "mpnet" in res["model_name"].lower()
 
     fb = EncoderModel(force_offline=True)
     out = analyze_goal_reasoning("a", "b", encoder=fb)

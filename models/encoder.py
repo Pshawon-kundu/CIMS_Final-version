@@ -13,7 +13,7 @@ later without touching the classifier or the training/eval code:
                               same bucket. This is a *stand-in* for a real
                               semantic encoder but lets the whole pipeline run
                               with zero downloads.
-    - SentenceTransformerEncoder : production encoder (MiniLM/BERT/...). Loaded
+    - SentenceTransformerEncoder : production encoder (MPNet/MPNet variants...). Loaded
                               lazily; if the dependency is missing we fall back
                               to BoW instead of crashing.
     - HuggingFaceEncoder     : generic transformers AutoModel encoder.
@@ -198,7 +198,7 @@ class BoWEmbedder(BaseEncoder):
 class SentenceTransformerEncoder(BaseEncoder):
     """Production encoder via sentence-transformers. Loaded lazily."""
 
-    def __init__(self, model_name: str = "sentence-transformers/all-MiniLM-L6-v2"):
+    def __init__(self, model_name: str = "sentence-transformers/all-mpnet-base-v2"):
         try:
             from sentence_transformers import SentenceTransformer
         except ImportError as e:  # pragma: no cover - depends on install
@@ -284,3 +284,4 @@ def load_encoder(config: ModelConfig | None = None) -> BaseEncoder:
             return BoWEmbedder(config.embedding_dim, config.use_semantic_norm)
 
     return BoWEmbedder(config.embedding_dim, config.use_semantic_norm)
+

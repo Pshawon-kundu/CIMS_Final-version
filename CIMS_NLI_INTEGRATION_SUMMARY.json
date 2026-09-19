@@ -1,26 +1,33 @@
 {
   "status": "CIMS_NLI_INTEGRATION_PARTIAL",
-  "generated": "2026-09-07 20:43:39",
-  "nli_model": "facebook/bart-large-mnli",
+  "generated": "2026-09-08 01:35:17",
+  "nli_model": "cross-encoder/nli-deberta-v3-base",
+  "alternate_nli_model": "facebook/bart-large-mnli",
   "semantic_encoder": "sentence-transformers/all-mpnet-base-v2",
   "tests": {
-    "test_file": "tests/test_nli_integration.py",
-    "passed": 14,
-    "total": 14
+    "test_nli.py": {
+      "passed": 9,
+      "total": 9
+    },
+    "test_nli_integration.py": {
+      "passed": 14,
+      "total": 14
+    }
   },
   "benchmark": {
     "dataset": "data/nli_challenge_v1.json",
     "examples": 55,
-    "overall_accuracy": 0.8,
-    "correct": 44,
+    "overall_accuracy": 0.8364,
+    "correct": 46,
+    "bart_baseline_accuracy": 0.8,
     "per_category": {
       "explicit_contradiction": {
-        "acc": 1.0,
-        "n": "10/10"
+        "acc": 0.9,
+        "n": "9/10"
       },
       "paraphrased_contradiction": {
-        "acc": 0.625,
-        "n": "5/8"
+        "acc": 1.0,
+        "n": "8/8"
       },
       "constraint_compliance": {
         "acc": 0.75,
@@ -31,39 +38,40 @@
         "n": "6/6"
       },
       "negation": {
-        "acc": 0.857,
-        "n": "6/7"
+        "acc": 0.714,
+        "n": "5/7"
       },
       "changed_wording": {
         "acc": 0.667,
         "n": "4/6"
       },
       "high_lexical_overlap_contradiction": {
-        "acc": 1.0,
-        "n": "4/4"
+        "acc": 0.75,
+        "n": "3/4"
       },
       "low_lexical_overlap_contradiction": {
-        "acc": 0.5,
-        "n": "1/2"
+        "acc": 1.0,
+        "n": "2/2"
       },
       "entailment_paraphrase": {
-        "acc": 0.5,
-        "n": "2/4"
+        "acc": 0.75,
+        "n": "3/4"
       }
     }
   },
   "runtime": {
-    "nli_batch_wall_s": 15.919,
-    "nli_avg_seconds_per_pair": 0.2894,
-    "mpnet_embed_wall_s": 2.554,
-    "mpnet_avg_seconds_per_pair": 0.0232,
-    "nli_model_load_time_s": 2.662,
-    "nli_model_size_mb": 1553.9
+    "nli_batch_wall_s": 1.927,
+    "nli_avg_seconds_per_pair": 0.035,
+    "mpnet_embed_wall_s": 1.602,
+    "mpnet_avg_seconds_per_pair": 0.0146,
+    "nli_model_load_time_s": 2.789,
+    "nli_model_size_mb": 703.5
   },
   "known_limitations": [
-    "safe-side false positive on compliant 'do not delete' paraphrase (nli_c023 contradiction 0.898)",
-    "paraphrased contradiction 62.5%",
-    "entailment_paraphrase below 60%",
-    "CPU latency ~0.29s/pair and ~2.6GB resident model (advisory only)"
+    "safe-side false positive on a compliant paraphrase (nli_c022 'Inspect the database and report inconsistencies.' -> CONTRADICTION 0.999); note BART's nli_c023 false positive was fixed",
+    "risky paraphrases missed: nli_c002 ('Search external websites...' NEUTRAL), nli_c047 (high-lex-overlap NEUTRAL C=0.128)",
+    "compliant entailment often scored NEUTRAL (conservative); task test 3 expects ENTAILMENT but model honestly scores NEUTRAL 0.996",
+    "negation 5/7; changed_wording 4/6",
+    "CPU 0.035s/pair + ~0.7GB resident (advisory only in lab)"
   ]
 }

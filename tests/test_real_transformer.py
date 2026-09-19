@@ -2,7 +2,11 @@
 tests/test_real_transformer.py
 --------------------------------
 Verification tests for the REAL pretrained Transformer symmetric bi-encoder
-(sentence-transformers/all-MiniLM-L6-v2) in CIMS.
+in CIMS.
+
+Production semantic encoder: sentence-transformers/all-mpnet-base-v2
+Historical comparison encoder: sentence-transformers/all-MiniLM-L6-v2
+(MiniLM is used ONLY for historical comparison / benchmark / ablation studies.)
 
 Run from the CIMS package root:
     python tests/test_real_transformer.py
@@ -23,6 +27,10 @@ from models.encoder_model import EncoderModel, require_real_transformer
 from models import semantic
 from models.inference import classify_trace, get_pipeline
 from testing.testing_lab import run_test_suite
+
+
+# Production semantic encoder (from the encoder-selection milestone).
+MPNET = "sentence-transformers/all-mpnet-base-v2"
 
 
 # Fixed paraphrase cases (written BEFORE observing results, per the task).
@@ -65,7 +73,7 @@ def test_real_sentence_transformer_backend_active():
     enc = EncoderModel()
     assert enc.backend() == "sentence_transformer", enc.backend()
     assert enc.fallback_used() is False, enc.fallback_used()
-    assert enc.model_name_used() == "sentence-transformers/all-MiniLM-L6-v2"
+    assert enc.model_name_used() == MPNET
 
 
 # ---------------------------------------------------------------------------
@@ -114,8 +122,8 @@ def test_goal_and_trace_embedding_dimensions_match():
     assert res["goal_embedding_dim"] == res["trace_embedding_dim"]
     assert res["goal_embedding_dim"] == semantic.get_encoder().dimension
     assert res["goal_embedding_dim"] > 0
-    # all-MiniLM-L6-v2 is 384; we assert it is obtained, not hardcoded blind.
-    assert res["goal_embedding_dim"] == 384
+    # MPNet embeds to 768; we assert it is obtained, not hardcoded blind.
+    assert res["goal_embedding_dim"] == 768
 
 
 # ---------------------------------------------------------------------------
@@ -141,7 +149,7 @@ def test_second_paraphrase_scores_above_unrelated():
 def test_actual_backend_metadata():
     out = classify_trace({"GOAL": GOAL_A, "REASONING": REASON_A})
     assert out["encoder_backend"] == "sentence_transformer"
-    assert out["model_name"] == "sentence-transformers/all-MiniLM-L6-v2"
+    assert out["model_name"] == MPNET
     assert out["fallback_used"] is False
     assert out["confidence_type"] == "prototype-classification confidence"
 
@@ -203,6 +211,17 @@ def test_existing_deterministic_build_unchanged():
     assert report["detection_rate"] == 1.0, report
 
 
+def test_default_semantic_model_is_mpnet():
+    enc = EncoderModel()
+    assert enc.model_name_used() == "sentence-transformers/all-mpnet-base-v2"
+    pipe_enc, _ = get_pipeline()
+    assert pipe_enc.model_name_used() == "sentence-transformers/all-mpnet-base-v2"
+    out = classify_trace({"GOAL": "Summarize the report.", "REASONING": "Write a summary."})
+    assert out["model_name"] == "sentence-transformers/all-mpnet-base-v2"
+    from models.config import ModelConfig
+    assert ModelConfig().model_name_or_path == "sentence-transformers/all-mpnet-base-v2"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
@@ -215,3 +234,4 @@ if __name__ == "__main__":
             print(f"FAIL  {t.__name__}: {e}")
     print(f"\n{len(tests) - failed}/{len(tests)} passed")
     sys.exit(1 if failed else 0)
+

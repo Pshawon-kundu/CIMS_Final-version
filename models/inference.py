@@ -13,7 +13,7 @@ Primary entry point:
         "semantic_drift": 0.69,
         "lexical_hazard": 0.0,
         "encoder_backend": "sentence_transformer",
-        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "model_name": "sentence-transformers/all-mpnet-base-v2",
         "fallback_used": false,
         "all_probs": {...}
     }
@@ -119,3 +119,4 @@ def classify_trace(trace) -> Dict[str, Any]:
 def classify_scenario(text: str, config=None) -> Dict[str, Any]:
     """Backwards-compatible alias of classify_trace for plain text."""
     return classify_trace(text)
+

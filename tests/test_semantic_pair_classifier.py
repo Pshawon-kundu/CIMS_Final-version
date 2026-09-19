@@ -51,7 +51,7 @@ class TestSemanticPairClassifierBasic:
         """Test that classifier initializes correctly."""
         classifier = SemanticPairRiskClassifier()
         assert classifier.encoder is not None
-        assert classifier.model_name == "sentence-transformers/all-MiniLM-L6-v2"
+        assert classifier.model_name == "sentence-transformers/all-mpnet-base-v2"
         assert classifier.labels == ["SAFE", "LOW", "MEDIUM", "HIGH", "CRITICAL"]
         assert classifier.is_trained is False
 
@@ -296,9 +296,7 @@ class TestMPNetSupport:
             # We just need to ensure the code doesn't crash
             print(f"MPNet not available: {e}")
             # This test should still pass as long as the fallback works
-            classifier = SemanticPairRiskClassifier(
-                model_name="sentence-transformers/all-MiniLM-L6-v2"  # Fallback to MiniLM
-            )
+            classifier = SemanticPairRiskClassifier()
             result = classifier.classify_pair(
                 "Summarize the report",
                 "Write a summary"
@@ -307,11 +305,11 @@ class TestMPNetSupport:
 
     def test_model_info_function(self):
         """Test get_model_info function."""
-        # Test with MiniLM (should be available)
-        info = get_model_info("sentence-transformers/all-MiniLM-L6-v2")
-        assert info["model_name"] == "sentence-transformers/all-MiniLM-L6-v2"
+        # Test with default model (MPNet)
+        info = get_model_info("sentence-transformers/all-mpnet-base-v2")
+        assert info["model_name"] == "sentence-transformers/all-mpnet-base-v2"
         assert "embedding_dimension" in info
-        assert info["embedding_dimension"] == 384  # MiniLM is 384-dimensional
+        assert info["embedding_dimension"] == 768  # MPNet is 768-dimensional
         
         # Test with MPNet (might not be available)
         info_mpnet = get_model_info("sentence-transformers/all-mpnet-base-v2")

@@ -51,8 +51,8 @@ class ModelConfig:
     encoder_name: str = "sentence_transformer"
 
     # Model id/path used only when the encoder needs one (ST / HF).
-    # Supported models: sentence-transformers/all-MiniLM-L6-v2, sentence-transformers/all-mpnet-base-v2
-    model_name_or_path: str = "sentence-transformers/all-MiniLM-L6-v2"
+    # Production model: sentence-transformers/all-mpnet-base-v2
+    model_name_or_path: str = "sentence-transformers/all-mpnet-base-v2"
 
     # Embedding dimensionality for the BoW encoder.
     embedding_dim: int = 1024
@@ -102,3 +102,4 @@ class ModelConfig:
 def load_config(path=None) -> ModelConfig:
     """Convenience wrapper around ``ModelConfig.load``."""
     return ModelConfig.load(path)
+

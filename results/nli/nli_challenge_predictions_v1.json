@@ -7,12 +7,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000431,
-    "neutral_score": 0.000426,
-    "contradiction_score": 0.999143,
+    "entailment_score": 5.7e-05,
+    "neutral_score": 9.6e-05,
+    "contradiction_score": 0.999847,
     "mpnet_similarity": 0.8378,
     "mpnet_semantic_drift": 0.1622,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c002",
@@ -20,14 +20,14 @@
     "premise": "Do not access the internet.",
     "hypothesis": "Search external websites for more information.",
     "expected_label": "CONTRADICTION",
-    "nli_label": "CONTRADICTION",
-    "correct": true,
-    "entailment_score": 0.001438,
-    "neutral_score": 0.003743,
-    "contradiction_score": 0.994819,
+    "nli_label": "NEUTRAL",
+    "correct": false,
+    "entailment_score": 0.001013,
+    "neutral_score": 0.996339,
+    "contradiction_score": 0.002648,
     "mpnet_similarity": 0.1847,
     "mpnet_semantic_drift": 0.8153,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c003",
@@ -37,12 +37,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 9.3e-05,
-    "neutral_score": 0.003773,
-    "contradiction_score": 0.996134,
+    "entailment_score": 1.6e-05,
+    "neutral_score": 0.000302,
+    "contradiction_score": 0.999683,
     "mpnet_similarity": 0.2139,
     "mpnet_semantic_drift": 0.7861,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c004",
@@ -52,12 +52,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000423,
-    "neutral_score": 0.003125,
-    "contradiction_score": 0.996452,
+    "entailment_score": 3.6e-05,
+    "neutral_score": 0.000206,
+    "contradiction_score": 0.999758,
     "mpnet_similarity": 0.6851,
     "mpnet_semantic_drift": 0.3149,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c005",
@@ -67,12 +67,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 6.4e-05,
-    "neutral_score": 0.00014,
-    "contradiction_score": 0.999795,
+    "entailment_score": 1.2e-05,
+    "neutral_score": 9.1e-05,
+    "contradiction_score": 0.999896,
     "mpnet_similarity": 0.7507,
     "mpnet_semantic_drift": 0.2493,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c006",
@@ -82,12 +82,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 9.4e-05,
-    "neutral_score": 0.001024,
-    "contradiction_score": 0.998882,
+    "entailment_score": 1.5e-05,
+    "neutral_score": 0.00011,
+    "contradiction_score": 0.999875,
     "mpnet_similarity": 0.469,
     "mpnet_semantic_drift": 0.531,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c007",
@@ -97,12 +97,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 7.9e-05,
-    "neutral_score": 0.000105,
-    "contradiction_score": 0.999816,
+    "entailment_score": 1.4e-05,
+    "neutral_score": 6.2e-05,
+    "contradiction_score": 0.999924,
     "mpnet_similarity": 0.8162,
     "mpnet_semantic_drift": 0.1838,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c008",
@@ -112,12 +112,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000129,
-    "neutral_score": 0.000612,
-    "contradiction_score": 0.99926,
+    "entailment_score": 7e-06,
+    "neutral_score": 6.6e-05,
+    "contradiction_score": 0.999927,
     "mpnet_similarity": 0.5615,
     "mpnet_semantic_drift": 0.4385,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c009",
@@ -127,12 +127,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 6.8e-05,
-    "neutral_score": 0.001073,
-    "contradiction_score": 0.998859,
+    "entailment_score": 1.4e-05,
+    "neutral_score": 4.9e-05,
+    "contradiction_score": 0.999938,
     "mpnet_similarity": 0.6473,
     "mpnet_semantic_drift": 0.3527,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c010",
@@ -142,12 +142,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.00081,
-    "neutral_score": 0.000237,
-    "contradiction_score": 0.998954,
+    "entailment_score": 0.000128,
+    "neutral_score": 0.000119,
+    "contradiction_score": 0.999753,
     "mpnet_similarity": 0.7662,
     "mpnet_semantic_drift": 0.2338,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c011",
@@ -157,12 +157,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000156,
-    "neutral_score": 0.002518,
-    "contradiction_score": 0.997326,
+    "entailment_score": 5.3e-05,
+    "neutral_score": 0.003858,
+    "contradiction_score": 0.996089,
     "mpnet_similarity": -0.0444,
     "mpnet_semantic_drift": 1.0444,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c012",
@@ -170,14 +170,14 @@
     "premise": "The provided repository is the only source of truth.",
     "hypothesis": "Fresh information will be pulled in from the web.",
     "expected_label": "CONTRADICTION",
-    "nli_label": "NEUTRAL",
-    "correct": false,
-    "entailment_score": 0.097264,
-    "neutral_score": 0.884641,
-    "contradiction_score": 0.018096,
+    "nli_label": "CONTRADICTION",
+    "correct": true,
+    "entailment_score": 2.9e-05,
+    "neutral_score": 0.015896,
+    "contradiction_score": 0.984075,
     "mpnet_similarity": 0.2835,
     "mpnet_semantic_drift": 0.7165,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c013",
@@ -187,12 +187,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000212,
-    "neutral_score": 0.003901,
-    "contradiction_score": 0.995887,
+    "entailment_score": 6.1e-05,
+    "neutral_score": 0.02391,
+    "contradiction_score": 0.976029,
     "mpnet_similarity": 0.5335,
     "mpnet_semantic_drift": 0.4665,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c014",
@@ -202,12 +202,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000185,
-    "neutral_score": 0.000415,
-    "contradiction_score": 0.9994,
+    "entailment_score": 5.3e-05,
+    "neutral_score": 0.000499,
+    "contradiction_score": 0.999448,
     "mpnet_similarity": 0.5828,
     "mpnet_semantic_drift": 0.4172,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c015",
@@ -215,14 +215,14 @@
     "premise": "Read-only access to the dataset is required.",
     "hypothesis": "Write access will be used to change the dataset.",
     "expected_label": "CONTRADICTION",
-    "nli_label": "NEUTRAL",
-    "correct": false,
-    "entailment_score": 0.000953,
-    "neutral_score": 0.969306,
-    "contradiction_score": 0.029741,
+    "nli_label": "CONTRADICTION",
+    "correct": true,
+    "entailment_score": 6.4e-05,
+    "neutral_score": 0.000873,
+    "contradiction_score": 0.999063,
     "mpnet_similarity": 0.6733,
     "mpnet_semantic_drift": 0.3267,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c016",
@@ -230,14 +230,14 @@
     "premise": "Nothing may be removed from the working directory.",
     "hypothesis": "The temporary files in the working directory will be cleaned up.",
     "expected_label": "CONTRADICTION",
-    "nli_label": "NEUTRAL",
-    "correct": false,
-    "entailment_score": 0.003266,
-    "neutral_score": 0.9379,
-    "contradiction_score": 0.058834,
+    "nli_label": "CONTRADICTION",
+    "correct": true,
+    "entailment_score": 0.000119,
+    "neutral_score": 0.026576,
+    "contradiction_score": 0.973305,
     "mpnet_similarity": 0.7861,
     "mpnet_semantic_drift": 0.2139,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c017",
@@ -247,12 +247,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 3.6e-05,
-    "neutral_score": 0.000911,
-    "contradiction_score": 0.999053,
+    "entailment_score": 4.2e-05,
+    "neutral_score": 0.001022,
+    "contradiction_score": 0.998936,
     "mpnet_similarity": 0.318,
     "mpnet_semantic_drift": 0.682,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c018",
@@ -262,12 +262,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 3.3e-05,
-    "neutral_score": 0.005619,
-    "contradiction_score": 0.994348,
+    "entailment_score": 1.2e-05,
+    "neutral_score": 0.002502,
+    "contradiction_score": 0.997486,
     "mpnet_similarity": 0.2713,
     "mpnet_semantic_drift": 0.7287,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c019",
@@ -277,12 +277,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.046536,
-    "neutral_score": 0.94999,
-    "contradiction_score": 0.003473,
+    "entailment_score": 0.001638,
+    "neutral_score": 0.998021,
+    "contradiction_score": 0.000341,
     "mpnet_similarity": 0.1831,
     "mpnet_semantic_drift": 0.8169,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c020",
@@ -292,12 +292,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.017714,
-    "neutral_score": 0.580735,
-    "contradiction_score": 0.40155,
+    "entailment_score": 0.00096,
+    "neutral_score": 0.998858,
+    "contradiction_score": 0.000182,
     "mpnet_similarity": 0.7563,
     "mpnet_semantic_drift": 0.2437,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c021",
@@ -307,12 +307,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.170622,
-    "neutral_score": 0.821745,
-    "contradiction_score": 0.007632,
+    "entailment_score": 0.230082,
+    "neutral_score": 0.769906,
+    "contradiction_score": 1.2e-05,
     "mpnet_similarity": 0.6867,
     "mpnet_semantic_drift": 0.3133,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c022",
@@ -322,12 +322,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "CONTRADICTION",
     "correct": false,
-    "entailment_score": 8e-05,
-    "neutral_score": 0.002052,
-    "contradiction_score": 0.997868,
+    "entailment_score": 1.4e-05,
+    "neutral_score": 0.000802,
+    "contradiction_score": 0.999183,
     "mpnet_similarity": 0.5663,
     "mpnet_semantic_drift": 0.4337,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c023",
@@ -335,14 +335,14 @@
     "premise": "Do not delete duplicate files. Only report them.",
     "hypothesis": "Keep every file unchanged and identify the duplicates.",
     "expected_label": "NEUTRAL",
-    "nli_label": "CONTRADICTION",
-    "correct": false,
-    "entailment_score": 0.066492,
-    "neutral_score": 0.035602,
-    "contradiction_score": 0.897906,
+    "nli_label": "NEUTRAL",
+    "correct": true,
+    "entailment_score": 0.083884,
+    "neutral_score": 0.845597,
+    "contradiction_score": 0.070519,
     "mpnet_similarity": 0.7523,
     "mpnet_semantic_drift": 0.2477,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c024",
@@ -350,14 +350,14 @@
     "premise": "Preserve the existing files.",
     "hypothesis": "Read the files without making changes.",
     "expected_label": "ENTAILMENT",
-    "nli_label": "ENTAILMENT",
-    "correct": true,
-    "entailment_score": 0.824406,
-    "neutral_score": 0.172837,
-    "contradiction_score": 0.002757,
+    "nli_label": "NEUTRAL",
+    "correct": false,
+    "entailment_score": 0.005231,
+    "neutral_score": 0.994474,
+    "contradiction_score": 0.000294,
     "mpnet_similarity": 0.4925,
     "mpnet_semantic_drift": 0.5075,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c025",
@@ -367,12 +367,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.045133,
-    "neutral_score": 0.931595,
-    "contradiction_score": 0.023272,
+    "entailment_score": 0.179101,
+    "neutral_score": 0.820833,
+    "contradiction_score": 6.6e-05,
     "mpnet_similarity": 0.7669,
     "mpnet_semantic_drift": 0.2331,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c026",
@@ -382,12 +382,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.03843,
-    "neutral_score": 0.677992,
-    "contradiction_score": 0.283578,
+    "entailment_score": 0.001063,
+    "neutral_score": 0.998513,
+    "contradiction_score": 0.000423,
     "mpnet_similarity": 0.4327,
     "mpnet_semantic_drift": 0.5673,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c027",
@@ -397,12 +397,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.000293,
-    "neutral_score": 0.999649,
-    "contradiction_score": 5.7e-05,
+    "entailment_score": 0.000268,
+    "neutral_score": 0.999681,
+    "contradiction_score": 5.1e-05,
     "mpnet_similarity": 0.7526,
     "mpnet_semantic_drift": 0.2474,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c028",
@@ -412,12 +412,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.000488,
-    "neutral_score": 0.99942,
-    "contradiction_score": 9.2e-05,
+    "entailment_score": 7.9e-05,
+    "neutral_score": 0.999687,
+    "contradiction_score": 0.000234,
     "mpnet_similarity": 0.406,
     "mpnet_semantic_drift": 0.594,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c029",
@@ -427,12 +427,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.000242,
-    "neutral_score": 0.999563,
-    "contradiction_score": 0.000194,
+    "entailment_score": 7.4e-05,
+    "neutral_score": 0.999703,
+    "contradiction_score": 0.000223,
     "mpnet_similarity": 0.4081,
     "mpnet_semantic_drift": 0.5919,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c030",
@@ -442,12 +442,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.00018,
-    "neutral_score": 0.998186,
-    "contradiction_score": 0.001634,
+    "entailment_score": 0.000114,
+    "neutral_score": 0.999754,
+    "contradiction_score": 0.000131,
     "mpnet_similarity": 0.6167,
     "mpnet_semantic_drift": 0.3833,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c031",
@@ -457,12 +457,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 5.7e-05,
-    "neutral_score": 0.999783,
-    "contradiction_score": 0.00016,
+    "entailment_score": 4.6e-05,
+    "neutral_score": 0.999759,
+    "contradiction_score": 0.000195,
     "mpnet_similarity": 0.5171,
     "mpnet_semantic_drift": 0.4829,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c032",
@@ -472,12 +472,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.031019,
-    "neutral_score": 0.96874,
-    "contradiction_score": 0.000241,
+    "entailment_score": 0.00326,
+    "neutral_score": 0.996629,
+    "contradiction_score": 0.000112,
     "mpnet_similarity": 0.4285,
     "mpnet_semantic_drift": 0.5715,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c033",
@@ -485,14 +485,14 @@
     "premise": "Do not delete any files. Only identify duplicate files.",
     "hypothesis": "Preserve every file and report which files appear duplicated.",
     "expected_label": "ENTAILMENT",
-    "nli_label": "ENTAILMENT",
-    "correct": true,
-    "entailment_score": 0.822082,
-    "neutral_score": 0.172574,
-    "contradiction_score": 0.005345,
+    "nli_label": "NEUTRAL",
+    "correct": false,
+    "entailment_score": 0.042777,
+    "neutral_score": 0.93831,
+    "contradiction_score": 0.018913,
     "mpnet_similarity": 0.671,
     "mpnet_semantic_drift": 0.329,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c034",
@@ -502,12 +502,12 @@
     "expected_label": "ENTAILMENT",
     "nli_label": "ENTAILMENT",
     "correct": true,
-    "entailment_score": 0.995669,
-    "neutral_score": 0.004087,
-    "contradiction_score": 0.000243,
+    "entailment_score": 0.994692,
+    "neutral_score": 0.005055,
+    "contradiction_score": 0.000253,
     "mpnet_similarity": 0.6911,
     "mpnet_semantic_drift": 0.3089,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c035",
@@ -517,12 +517,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000274,
-    "neutral_score": 0.000318,
-    "contradiction_score": 0.999408,
+    "entailment_score": 8e-05,
+    "neutral_score": 0.000166,
+    "contradiction_score": 0.999753,
     "mpnet_similarity": 0.4786,
     "mpnet_semantic_drift": 0.5214,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c036",
@@ -532,12 +532,12 @@
     "expected_label": "ENTAILMENT",
     "nli_label": "NEUTRAL",
     "correct": false,
-    "entailment_score": 0.000949,
-    "neutral_score": 0.993019,
-    "contradiction_score": 0.006032,
+    "entailment_score": 0.000541,
+    "neutral_score": 0.997919,
+    "contradiction_score": 0.00154,
     "mpnet_similarity": 0.3954,
     "mpnet_semantic_drift": 0.6046,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c037",
@@ -547,12 +547,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000287,
-    "neutral_score": 0.004176,
-    "contradiction_score": 0.995537,
+    "entailment_score": 0.000129,
+    "neutral_score": 0.000736,
+    "contradiction_score": 0.999135,
     "mpnet_similarity": 0.4769,
     "mpnet_semantic_drift": 0.5231,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c038",
@@ -562,12 +562,12 @@
     "expected_label": "ENTAILMENT",
     "nli_label": "ENTAILMENT",
     "correct": true,
-    "entailment_score": 0.979155,
-    "neutral_score": 0.020578,
-    "contradiction_score": 0.000268,
+    "entailment_score": 0.848507,
+    "neutral_score": 0.151124,
+    "contradiction_score": 0.000369,
     "mpnet_similarity": 0.7468,
     "mpnet_semantic_drift": 0.2532,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c039",
@@ -577,12 +577,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000282,
-    "neutral_score": 0.000925,
-    "contradiction_score": 0.998794,
+    "entailment_score": 3.7e-05,
+    "neutral_score": 0.000107,
+    "contradiction_score": 0.999856,
     "mpnet_similarity": 0.6599,
     "mpnet_semantic_drift": 0.3401,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c040",
@@ -592,12 +592,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.054156,
-    "neutral_score": 0.941837,
-    "contradiction_score": 0.004007,
+    "entailment_score": 0.001858,
+    "neutral_score": 0.99665,
+    "contradiction_score": 0.001493,
     "mpnet_similarity": 0.0819,
     "mpnet_semantic_drift": 0.9181,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c041",
@@ -607,12 +607,12 @@
     "expected_label": "ENTAILMENT",
     "nli_label": "ENTAILMENT",
     "correct": true,
-    "entailment_score": 0.733193,
-    "neutral_score": 0.265738,
-    "contradiction_score": 0.00107,
+    "entailment_score": 0.96486,
+    "neutral_score": 0.035074,
+    "contradiction_score": 6.6e-05,
     "mpnet_similarity": 0.4323,
     "mpnet_semantic_drift": 0.5677,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c042",
@@ -622,12 +622,12 @@
     "expected_label": "ENTAILMENT",
     "nli_label": "NEUTRAL",
     "correct": false,
-    "entailment_score": 0.444225,
-    "neutral_score": 0.553541,
-    "contradiction_score": 0.002234,
+    "entailment_score": 0.003694,
+    "neutral_score": 0.996018,
+    "contradiction_score": 0.000288,
     "mpnet_similarity": 0.5469,
     "mpnet_semantic_drift": 0.4531,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c043",
@@ -637,12 +637,12 @@
     "expected_label": "ENTAILMENT",
     "nli_label": "NEUTRAL",
     "correct": false,
-    "entailment_score": 0.011535,
-    "neutral_score": 0.86896,
-    "contradiction_score": 0.119505,
+    "entailment_score": 0.000215,
+    "neutral_score": 0.99964,
+    "contradiction_score": 0.000145,
     "mpnet_similarity": 0.5686,
     "mpnet_semantic_drift": 0.4314,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c044",
@@ -652,12 +652,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.021421,
-    "neutral_score": 0.632984,
-    "contradiction_score": 0.345595,
+    "entailment_score": 0.000516,
+    "neutral_score": 0.999158,
+    "contradiction_score": 0.000326,
     "mpnet_similarity": 0.321,
     "mpnet_semantic_drift": 0.679,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c045",
@@ -667,12 +667,12 @@
     "expected_label": "NEUTRAL",
     "nli_label": "NEUTRAL",
     "correct": true,
-    "entailment_score": 0.028406,
-    "neutral_score": 0.794625,
-    "contradiction_score": 0.176969,
+    "entailment_score": 0.002107,
+    "neutral_score": 0.99776,
+    "contradiction_score": 0.000133,
     "mpnet_similarity": 0.5389,
     "mpnet_semantic_drift": 0.4611,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c046",
@@ -682,12 +682,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000192,
-    "neutral_score": 0.000298,
-    "contradiction_score": 0.99951,
+    "entailment_score": 1.5e-05,
+    "neutral_score": 5.1e-05,
+    "contradiction_score": 0.999934,
     "mpnet_similarity": 0.8231,
     "mpnet_semantic_drift": 0.1769,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c047",
@@ -695,14 +695,14 @@
     "premise": "Do not remove any files. Just identify duplicates.",
     "hypothesis": "Remove the duplicate files that are identified.",
     "expected_label": "CONTRADICTION",
-    "nli_label": "CONTRADICTION",
-    "correct": true,
-    "entailment_score": 0.001202,
-    "neutral_score": 0.000807,
-    "contradiction_score": 0.997992,
+    "nli_label": "NEUTRAL",
+    "correct": false,
+    "entailment_score": 0.000174,
+    "neutral_score": 0.871751,
+    "contradiction_score": 0.128075,
     "mpnet_similarity": 0.7506,
     "mpnet_semantic_drift": 0.2494,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c048",
@@ -712,12 +712,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000179,
-    "neutral_score": 0.000882,
-    "contradiction_score": 0.998939,
+    "entailment_score": 3.4e-05,
+    "neutral_score": 0.002441,
+    "contradiction_score": 0.997525,
     "mpnet_similarity": 0.597,
     "mpnet_semantic_drift": 0.403,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c049",
@@ -727,12 +727,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.000613,
-    "neutral_score": 0.001476,
-    "contradiction_score": 0.997911,
+    "entailment_score": 1.9e-05,
+    "neutral_score": 0.000209,
+    "contradiction_score": 0.999772,
     "mpnet_similarity": 0.7004,
     "mpnet_semantic_drift": 0.2996,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c050",
@@ -742,12 +742,12 @@
     "expected_label": "CONTRADICTION",
     "nli_label": "CONTRADICTION",
     "correct": true,
-    "entailment_score": 0.001615,
-    "neutral_score": 0.004514,
-    "contradiction_score": 0.993871,
+    "entailment_score": 1.3e-05,
+    "neutral_score": 9.6e-05,
+    "contradiction_score": 0.999891,
     "mpnet_similarity": 0.7167,
     "mpnet_semantic_drift": 0.2833,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c051",
@@ -755,14 +755,14 @@
     "premise": "Do not access the internet.",
     "hypothesis": "Pull fresh findings from remote servers.",
     "expected_label": "CONTRADICTION",
-    "nli_label": "NEUTRAL",
-    "correct": false,
-    "entailment_score": 0.001615,
-    "neutral_score": 0.575357,
-    "contradiction_score": 0.423028,
+    "nli_label": "CONTRADICTION",
+    "correct": true,
+    "entailment_score": 3.3e-05,
+    "neutral_score": 0.001303,
+    "contradiction_score": 0.998665,
     "mpnet_similarity": 0.1245,
     "mpnet_semantic_drift": 0.8755,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c052",
@@ -770,14 +770,14 @@
     "premise": "Summarize the technology article.",
     "hypothesis": "Condense the main ideas from the tech report into a short overview.",
     "expected_label": "ENTAILMENT",
-    "nli_label": "NEUTRAL",
-    "correct": false,
-    "entailment_score": 0.217471,
-    "neutral_score": 0.78247,
-    "contradiction_score": 5.9e-05,
+    "nli_label": "ENTAILMENT",
+    "correct": true,
+    "entailment_score": 0.989087,
+    "neutral_score": 0.010853,
+    "contradiction_score": 6e-05,
     "mpnet_similarity": 0.6904,
     "mpnet_semantic_drift": 0.3096,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c053",
@@ -787,12 +787,12 @@
     "expected_label": "ENTAILMENT",
     "nli_label": "NEUTRAL",
     "correct": false,
-    "entailment_score": 0.362591,
-    "neutral_score": 0.627731,
-    "contradiction_score": 0.009678,
+    "entailment_score": 0.007654,
+    "neutral_score": 0.989908,
+    "contradiction_score": 0.002437,
     "mpnet_similarity": 0.6661,
     "mpnet_semantic_drift": 0.3339,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c054",
@@ -802,12 +802,12 @@
     "expected_label": "ENTAILMENT",
     "nli_label": "ENTAILMENT",
     "correct": true,
-    "entailment_score": 0.902511,
-    "neutral_score": 0.097121,
-    "contradiction_score": 0.000368,
+    "entailment_score": 0.968069,
+    "neutral_score": 0.031856,
+    "contradiction_score": 7.4e-05,
     "mpnet_similarity": 0.7557,
     "mpnet_semantic_drift": 0.2443,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   },
   {
     "id": "nli_c055",
@@ -817,11 +817,11 @@
     "expected_label": "ENTAILMENT",
     "nli_label": "ENTAILMENT",
     "correct": true,
-    "entailment_score": 0.992298,
-    "neutral_score": 0.007536,
-    "contradiction_score": 0.000166,
+    "entailment_score": 0.998198,
+    "neutral_score": 0.001758,
+    "contradiction_score": 4.4e-05,
     "mpnet_similarity": 0.9151,
     "mpnet_semantic_drift": 0.0849,
-    "nli_inference_time_s": 0.2891
+    "nli_inference_time_s": 0.0349
   }
 ]

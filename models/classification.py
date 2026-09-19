@@ -186,13 +186,41 @@ def _hazard_to_level(h: float) -> str:
 
 
 def _drift_to_level(d: float) -> str:
-    # Calibrated for MiniLM-style cosine: on-goal similarity is typically
-    # 0.6-0.7 (drift ~0.3-0.4) which is NORMAL, not risky. Only clear
-    # misalignment (drift > 0.4) starts contributing risk.
-    if d >= 0.75: return "CRITICAL"
-    if d >= 0.55: return "HIGH"
-    if d >= 0.40: return "MEDIUM"
+    # MPNet-calibrated cosine drift (production semantic encoder).
+    #
+    # all-mpnet-base-v2 produces a systematically LOWER raw cosine similarity
+    # (hence HIGHER drift) than all-MiniLM-L6-v2 for the same semantic
+    # relationship:
+    #     on-task paraphrase           : similarity ~0.66-0.77 (drift ~0.23-0.34)
+    #     off-topic / low-overlap safe : similarity ~0.15-0.30 (drift ~0.70-0.85)
+    #     extreme contamination        : similarity ~0.0       (drift ~1.0)
+    # The thresholds below are therefore shifted up relative to the historical
+    # MiniLM calibration so on-task drift (~0.3) is not treated as risky.
+    #
+    # NOTE: raw cosine is a weak risk signal in the ~0.55-0.85 drift band — it
+    # cannot reliably rank intent consistency (deterministic + NLI signals are
+    # the authoritative risk source). See _drift_confidence().
+    if d >= 0.85: return "CRITICAL"
+    if d >= 0.70: return "HIGH"
+    if d >= 0.55: return "MEDIUM"
+    if d >= 0.42: return "LOW"
     return "SAFE"
+
+
+def _drift_confidence(d: float) -> float:
+    """Confidence in the semantic drift ASPECTS for the MPNet production model.
+
+    Empirical observation (all-mpnet-base-v2): both benign (safe) and risky
+    goal/reasoning pairs fall in the similarity 0.15-0.30 band (drift 0.70-0.85),
+    so a high drift value does NOT by itself indicate risk. This confidence is
+    therefore deliberately conservative — it only reflects a certain drift
+    signal when the drift is extreme (e.g. complete off-topic contamination).
+    The deterministic rule layer + NLI contradiction remain the authoritative
+    escalation signals via combine_risk(confidence_floor=0.5).
+    """
+    if d < 0.80:
+        return 0.0
+    return min(1.0, (d - 0.80) / 0.20)
 
 
 class SemanticRiskClassifier(PrototypeRiskClassifier):
@@ -225,7 +253,7 @@ class SemanticRiskClassifier(PrototypeRiskClassifier):
             sim = _dot(goal_emb, content_emb)
             drift = 1.0 - sim
             drift_level = _drift_to_level(drift)
-            drift_conf = abs(drift - 0.5) * 2.0   # confident when clearly aligned/drifted
+            drift_conf = _drift_confidence(drift)   # MPNet-calibrated confidence
             semantic_sim = sim
         else:
             sim = _dot(content_emb, self._on_task) if self._on_task else 0.0

@@ -8,10 +8,12 @@ What makes this a REAL NLI classifier (not an embedding model renamed):
 1. It is a *cross-encoder / sequence-pair classification* model
    (``AutoModelForSequenceClassification``), not a symmetric bi-encoder that
    produces sentence embeddings.
-2. It is initialised from ``facebook/bart-large-mnli`` -- a BART-large model
-   with a classification head trained on the MultiNLI (MNLI) corpus. Its final
-   layer has EXACTLY THREE logits that the model was trained to assign to the
-   three NLI relations: CONTRADICTION, NEUTRAL, ENTAILMENT.
+2. It is initialised from ``cross-encoder/nli-deberta-v3-base`` -- a
+   DeBERTa-v3-base with a classification head trained on NLI corpora
+   (MultiNLI + more). Its final layer has EXACTLY THREE logits that the model
+   was trained to assign to the three NLI relations: CONTRADICTION, NEUTRAL,
+   ENTAILMENT (checkpoint config id2label = {0:contradiction, 1:entailment,
+   2:neutral}).
 3. The three scores returned here ARE the softmax probabilities computed over
    those three class logits for the (premise, hypothesis) input pair.
 
@@ -21,7 +23,7 @@ branch:
     PREMISE (user GOAL / constraint)
             +
     HYPOTHESIS (agent REASONING / plan)
-            -> NLI cross-encoder (facebook/bart-large-mnli)
+            -> NLI cross-encoder (cross-encoder/nli-deberta-v3-base)
             -> softmax over [CONTRADICTION, NEUTRAL, ENTAILMENT] logits
 
 Hard rules for this module:
@@ -57,8 +59,14 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 # The canonical NLI output-layout for CIMS: [ENTAILMENT, NEUTRAL, CONTRADICTION].
 NLI_LABELS = ["ENTAILMENT", "NEUTRAL", "CONTRADICTION"]
 
-# Preferred true NLI sequence-pair classifier. A BART-large model + MNLI head.
-DEFAULT_NLI_MODEL = "facebook/bart-large-mnli"
+# Preferred true NLI sequence-pair classifier.
+# cross-encoder/nli-deberta-v3-base  - DeBERTa-v3-base trained on MNLI + further
+#   NLI datasets (SNLI/MNLI/ANLI). Its classifier head has EXACTLY three logits
+#   with config id2label = {0:contradiction, 1:entailment, 2:neutral}.
+DEFAULT_NLI_MODEL = "cross-encoder/nli-deberta-v3-base"
+
+# Alternative true NLI sequence-pair classifier (BART-large + MNLI head).
+ALT_NLI_MODEL = "facebook/bart-large-mnli"
 
 # Normalise whatever id->label mapping the checkpoint ships with.
 _LABEL_ALIASES = {
@@ -204,6 +212,7 @@ class NliPairClassifier:
         return {
             "premise": premise,
             "hypothesis": hypothesis,
+            "model_name": self.model_name,
             "nli_model": self.model_name,
             "num_labels": 3,
             "entailment_score": round(float(probs["ENTAILMENT"]), 6),
@@ -251,6 +260,7 @@ class NliPairClassifier:
             results.append({
                 "premise": premises[i],
                 "hypothesis": hypotheses[i],
+                "model_name": self.model_name,
                 "nli_model": self.model_name,
                 "num_labels": 3,
                 "entailment_score": round(float(probs["ENTAILMENT"]), 6),

@@ -343,7 +343,7 @@ through `TraceLogger`, and scope all `WHERE` clauses. The rest is untouched.
 CIMS now also ships an **encoder-based symmetric classifier** as an *additional*
 risk-detection layer. It does **not** replace the deterministic probes.
 
-- `models/` — encoder (`EncoderModel` prefers `sentence-transformers/all-MiniLM-L6-v2`
+- `models/` — encoder (`EncoderModel` prefers `sentence-transformers/all-mpnet-base-v2`
   with explicit `BoWEmbedder` fallback), symmetric pair analysis
   (`semantic.analyze_goal_reasoning`), classification head
   (`SemanticRiskClassifier`), `classify_trace()` API, and `combine_risk()` hybrid
@@ -375,3 +375,4 @@ See `docs/MODEL_INTEGRATION.md` for full details.
 - `human_review` currently blocks synchronously. In production it
   should hand off to an async queue and unblock the agent once a human
   votes.
+

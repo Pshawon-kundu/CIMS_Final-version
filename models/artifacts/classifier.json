@@ -1,7 +1,7 @@
 {
   "encoder_config": {
     "encoder_name": "sentence_transformer",
-    "model_name_or_path": "sentence-transformers/all-MiniLM-L6-v2",
+    "model_name_or_path": "sentence-transformers/all-mpnet-base-v2",
     "embedding_dim": 1024,
     "classifier_type": "centroid",
     "labels": [

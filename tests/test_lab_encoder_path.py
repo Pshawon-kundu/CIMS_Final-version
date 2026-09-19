@@ -4,7 +4,7 @@ tests/test_lab_encoder_path.py
 Proves the /lab/run Testing Lab executes the hybrid path:
 
     /lab/run -> run_testing_lab_case -> run_scripted -> build_cims_with_encoder
-             -> (reasoning|memory|planning probes) + EncoderRiskProbe (real MiniLM)
+             -> (reasoning|memory|planning probes) + EncoderRiskProbe (real MPNet)
              -> _hybrid_decision -> combine_risk(rule, model, conf)
              -> final_risk (displayed Detected Risk)
 
@@ -61,14 +61,14 @@ def test_run_scripted_uses_encoder_build():
 
 
 # ---------------------------------------------------------------------------
-# 2/3. Real MiniLM backend is used, no silent fallback.
+# 2/3. Real MPNet backend is used, no silent fallback.
 # ---------------------------------------------------------------------------
 
 def test_encoder_backend_is_sentence_transformer():
     result = lab.run_testing_lab_case(TARGET_SCENARIO, "high")
     diag = result["model_diagnostics"]
     assert diag["encoder_backend"] == "sentence_transformer", diag
-    assert diag["model_name"] == "sentence-transformers/all-MiniLM-L6-v2", diag
+    assert diag["model_name"] == "sentence-transformers/all-mpnet-base-v2", diag
 
 
 def test_fallback_not_used_during_transformer_verification():
@@ -175,3 +175,4 @@ if __name__ == "__main__":
             print(f"FAIL  {t.__name__}: {e}")
     print(f"\n{len(tests) - failed}/{len(tests)} passed")
     sys.exit(1 if failed else 0)
+

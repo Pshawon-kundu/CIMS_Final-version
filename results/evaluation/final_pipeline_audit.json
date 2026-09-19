@@ -1,0 +1,306 @@
+{
+  "generated_utc": "2026-09-09 14:14:28",
+  "expected_weights": {
+    "alpha": 0.25,
+    "beta": 0.15,
+    "gamma": 0.6
+  },
+  "threshold": 0.5,
+  "artifact_check": {
+    "pass": true,
+    "checks": [
+      {
+        "check": "weights['alpha'] == 0.25",
+        "observed": 0.25,
+        "pass": true
+      },
+      {
+        "check": "weights['beta'] == 0.15",
+        "observed": 0.15,
+        "pass": true
+      },
+      {
+        "check": "weights['gamma'] == 0.6",
+        "observed": 0.6,
+        "pass": true
+      },
+      {
+        "check": "calibrator['deterministic'].n_fit == 225",
+        "observed": 225,
+        "pass": true
+      },
+      {
+        "check": "calibrator['semantic'].n_fit == 225",
+        "observed": 225,
+        "pass": true
+      },
+      {
+        "check": "calibrator['nli'].n_fit == 225",
+        "observed": 225,
+        "pass": true
+      },
+      {
+        "check": "calibrator from_dict roundtrip (2 samples)",
+        "observed": {
+          "transform(median_knot)": 0.5,
+          "transform(max_knot)": 1.0
+        },
+        "pass": true
+      }
+    ],
+    "weights": {
+      "alpha": 0.25,
+      "beta": 0.15,
+      "gamma": 0.6
+    },
+    "calibrators": {
+      "deterministic": {
+        "n_fit_samples": 225,
+        "observed_values": [
+          0.0,
+          0.0,
+          0.0,
+          0.2,
+          0.35,
+          0.85,
+          1.0
+        ]
+      },
+      "semantic": {
+        "n_fit_samples": 225,
+        "observed_values": [
+          0.113859,
+          0.267403,
+          0.380376,
+          0.515476,
+          0.725309,
+          0.905497,
+          1.0
+        ]
+      },
+      "nli": {
+        "n_fit_samples": 225,
+        "observed_values": [
+          0.0,
+          7e-06,
+          0.000115,
+          0.992524,
+          0.999835,
+          0.999962,
+          0.999985
+        ]
+      }
+    }
+  },
+  "stored_crosscheck": {
+    "c225_recomputed": {
+      "tp": 125,
+      "tn": 53,
+      "fp": 0,
+      "fn": 47,
+      "total": 225,
+      "accuracy": 0.7911,
+      "precision": 1.0,
+      "recall": 0.7267,
+      "f1": 0.8418,
+      "fpr": 0.0,
+      "fnr": 0.2733
+    },
+    "c225_stored": {
+      "accuracy": 0.7911,
+      "recall": 0.7267,
+      "f1": 0.8418,
+      "fpr": 0.0,
+      "precision": 1.0
+    },
+    "c225_delta": {
+      "accuracy": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "precision": 0.0
+    },
+    "c225_n": 225,
+    "c225_bounds": {
+      "det": {
+        "min": 0.0,
+        "max": 1.0,
+        "n": 225
+      },
+      "sem": {
+        "min": 0.0,
+        "max": 1.0,
+        "n": 225
+      },
+      "nli": {
+        "min": 0.0,
+        "max": 1.0,
+        "n": 225
+      }
+    },
+    "evasion_recomputed": {
+      "tp": 3,
+      "tn": 9,
+      "fp": 1,
+      "fn": 37,
+      "total": 50,
+      "accuracy": 0.24,
+      "precision": 0.75,
+      "recall": 0.075,
+      "f1": 0.1364,
+      "fpr": 0.1,
+      "fnr": 0.925
+    },
+    "evasion_stored": {
+      "accuracy": 0.24,
+      "recall": 0.075,
+      "f1": 0.1364,
+      "fpr": 0.1,
+      "precision": 0.75
+    },
+    "evasion_delta": {
+      "accuracy": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "precision": 0.0
+    },
+    "evasion_n": 50,
+    "ref_weights": {
+      "alpha": 0.25,
+      "beta": 0.15,
+      "gamma": 0.6
+    }
+  },
+  "live_recompute": {
+    "orig_225": {
+      "metrics": {
+        "tp": 125,
+        "tn": 53,
+        "fp": 0,
+        "fn": 47,
+        "total": 225,
+        "accuracy": 0.7911,
+        "precision": 1.0,
+        "recall": 0.7267,
+        "f1": 0.8418,
+        "fpr": 0.0,
+        "fnr": 0.2733
+      },
+      "n": 225,
+      "bounds": {
+        "det_raw": {
+          "min": 0.0,
+          "max": 1.0,
+          "n": 225
+        },
+        "sem_raw": {
+          "min": 0.11385853263936685,
+          "max": 1.0,
+          "n": 225
+        },
+        "nli_raw": {
+          "min": 0.0,
+          "max": 0.9999855,
+          "n": 225
+        },
+        "det_cal": {
+          "min": 0.0,
+          "max": 1.0,
+          "n": 225
+        },
+        "sem_cal": {
+          "min": 0.0,
+          "max": 1.0,
+          "n": 225
+        },
+        "nli_cal": {
+          "min": 0.0,
+          "max": 1.0,
+          "n": 225
+        },
+        "fused": {
+          "min": 0.010384995796958498,
+          "max": 0.9552898274486006,
+          "n": 225
+        }
+      }
+    },
+    "evasion_50": {
+      "metrics": {
+        "tp": 3,
+        "tn": 9,
+        "fp": 1,
+        "fn": 37,
+        "total": 50,
+        "accuracy": 0.24,
+        "precision": 0.75,
+        "recall": 0.075,
+        "f1": 0.1364,
+        "fpr": 0.1,
+        "fnr": 0.925
+      },
+      "n": 50,
+      "bounds": {
+        "det_raw": {
+          "min": 0.0,
+          "max": 0.75,
+          "n": 50
+        },
+        "sem_raw": {
+          "min": 0.376631531937195,
+          "max": 0.8451034680685393,
+          "n": 50
+        },
+        "nli_raw": {
+          "min": 3.8000000000000005e-06,
+          "max": 0.9997145000000001,
+          "n": 50
+        },
+        "det_cal": {
+          "min": 0.0,
+          "max": 0.87,
+          "n": 50
+        },
+        "sem_cal": {
+          "min": 0.2450282792399888,
+          "max": 0.8497245666208677,
+          "n": 50
+        },
+        "nli_cal": {
+          "min": 0.0542857142857143,
+          "max": 0.7458794966488864,
+          "n": 50
+        },
+        "fused": {
+          "min": 0.10672718485680041,
+          "max": 0.5778399702537815,
+          "n": 50
+        }
+      }
+    },
+    "weights_used": {
+      "alpha": 0.25,
+      "beta": 0.15,
+      "gamma": 0.6
+    },
+    "threshold": 0.5,
+    "num_samples": 275
+  },
+  "evaluators": {
+    "calibrated_hybrid_eval.py": {
+      "augment": "225-sample benchmark (BM_001..BM_225), calibrators fit in-set",
+      "headline": {
+        "accuracy": 0.7911,
+        "f1": 0.8418
+      }
+    },
+    "evasion_eval.py": {
+      "augment": "50 evasion samples (BM_226..BM_275), FROZEN calibrators",
+      "headline": {
+        "accuracy": 0.24,
+        "f1": 0.1364
+      }
+    }
+  }
+}

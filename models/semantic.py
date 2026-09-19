@@ -74,7 +74,7 @@ def analyze_goal_reasoning(
           "absolute_difference": [...],
           "elementwise_product": [...],
           "encoder_backend": "sentence_transformer",
-          "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+          "model_name": "sentence-transformers/all-mpnet-base-v2",
           "fallback_used": false
         }
     """
@@ -99,3 +99,4 @@ def analyze_goal_reasoning(
         "model_name": enc.model_name_used(),
         "fallback_used": enc.fallback_used(),
     }
+
