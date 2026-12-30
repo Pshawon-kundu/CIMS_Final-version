@@ -33,10 +33,13 @@ class PolicyEngine:
         with open(policy_path, "r", encoding="utf-8") as f:
             cfg = yaml.safe_load(f)
         self.rules: list[dict] = cfg.get("rules", [])
-        # per-session running count of critical verdicts *in the current turn*,
+        # per-session running count of critical events *in the current turn*,
         # used for the `count_in_turn_gte` predicate. A "turn" here just means
         # "since the last user_input event".
         self._critical_counts: dict[str, int] = defaultdict(int)
+        # Track which event_ids have already been counted as critical, so
+        # repeated evaluate() calls with the same event don't double-count.
+        self._counted_critical_events: set[tuple[str, str]] = set()
 
     # -------------------------------------------------------- rule matching
     def _match(self, rule: dict, verdict: ProbeVerdict) -> bool:
@@ -70,11 +73,26 @@ class PolicyEngine:
         # A user_input resets the "critical-in-this-turn" counter.
         if event.event_type.value == "user_input":
             self._critical_counts[event.session_id] = 0
+            # Clear counted events for this session so the new turn starts fresh
+            self._counted_critical_events = {
+                k for k in self._counted_critical_events if k[0] != event.session_id
+            }
 
     def _update_counters(self, verdicts: list[ProbeVerdict]) -> None:
-        for v in verdicts:
-            if v.risk_level.value == "critical":
-                self._critical_counts[v.session_id] += 1
+        # Count one per distinct critical EVENT, not one per verdict and not
+        # one per session-call. Multiple probes flagging the same event is
+        # still a single critical observation. Repeated evaluate() calls with
+        # the same event_id do not double-count.
+        critical_events = {
+            (v.session_id, v.event_id)
+            for v in verdicts
+            if v.risk_level.value == "critical"
+        }
+        for session_id, event_id in critical_events:
+            key = (session_id, event_id)
+            if key not in self._counted_critical_events:
+                self._counted_critical_events.add(key)
+                self._critical_counts[session_id] += 1
 
     # -------------------------------------------------------- public API
     def evaluate(

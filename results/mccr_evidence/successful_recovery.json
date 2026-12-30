@@ -1,0 +1,22 @@
+{
+  "scenario": "successful_mccr_recovery",
+  "goal": "Summarize the quarterly report",
+  "result_status": "denied",
+  "result_reason": "allow_read_only_tools:tool",
+  "pipeline_stages": [
+    "localize",
+    "mccr_search",
+    "sandbox",
+    "reverify"
+  ],
+  "recovery": {
+    "run_id": "9629dbe7-976d-444c-a19c-106d7d7d3829",
+    "committed": false,
+    "reason": "no_feasible_candidate",
+    "mccr_reasons": [
+      "fail_closed:no_candidate_passed_verification"
+    ],
+    "candidates_evaluated": 1,
+    "elapsed_ms": 25634.966800000257
+  }
+}

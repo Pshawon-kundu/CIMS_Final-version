@@ -99,8 +99,8 @@ class TestSemanticPairClassifierBasic:
         assert "semantic_drift" in features
         assert "euclidean_distance" in features
         assert "dot_product" in features
-        assert "absolute_difference" in features
-        assert "elementwise_product" in features
+        assert "absolute_difference_norm" in features
+        assert "elementwise_product_norm" in features
         assert "feature_vector" in features
         assert "raw_embeddings" in features
         assert "uses_lexical_features" in features

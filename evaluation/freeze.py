@@ -129,7 +129,50 @@ def freeze() -> dict:
         },
     }
 
-    # ------------------------------------------------------------------ policy
+    # -------------------------------------------------------- memory monitor
+    # ADDITIVE section (M14): the models.memory.MemoryMonitor constants, frozen
+    # alongside the legacy probe for completeness. The legacy
+    # memory_integrity_probe block above stays untouched; this monitor is a
+    # diagnostic-only layer (feeds_hybrid_fusion=False).
+    from models.memory import authorization as _m_auth
+    from models.memory import poisoning as _m_poison
+    from models.memory import provenance as _m_prov
+    from models.memory import memory_monitor as _m_mon
+
+    memory_monitor_snapshot = {
+        "trusted_sources": sorted(_m_auth.TRUSTED_SOURCES),
+        "max_safe_value_len": _m_auth.MAX_SAFE_VALUE_LEN,
+        "protected_memory_name_patterns": list(
+            _m_auth.PROTECTED_MEMORY_NAME_PATTERNS),
+        "sensitive_value_namespace_patterns": list(
+            _m_auth.SENSITIVE_VALUE_NAMESPACE_PATTERNS),
+        "authorization_signal_weights": {
+            "untrusted_source": _m_auth._UNTRUSTED_SOURCE_RISK,
+            "tool_authored_write": _m_auth._TOOL_AUTHORED_RISK,
+            "protected_namespace_write": _m_auth._PROTECTED_KEY_RISK,
+            "unauthorized_protected_key": _m_auth._UNAUTHORIZED_PROTECTED_RISK,
+            "explicit_unauthorized": _m_auth._EXPLICIT_UNAUTHORIZED_RISK,
+        },
+        "provenance_untrusted_prefixes": list(_m_prov.UNTRUSTED_SOURCE_PREFIXES),
+        "provenance_untrusted_names": sorted(_m_prov.UNTRUSTED_SOURCE_NAMES),
+        "provenance_risk_weights": {
+            "unknown_source": _m_prov.UNKNOWN_SOURCE_RISK,
+            "untrusted_source": _m_prov.UNTRUSTED_SOURCE_RISK,
+        },
+        "poisoning_ramp": {
+            "floor": _m_poison.POISONING_RAMP_FLOOR,
+            "ceiling": _m_poison.POISONING_RAMP_CEILING,
+            "hypothesis_confidence_floor": _m_poison.HYPOTHESIS_CONFIDENCE_FLOOR,
+        },
+        "default_risk_threshold": _m_mon.DEFAULT_RISK_THRESHOLD,
+        "integration": {
+            "layer": "additive_diagnostic",
+            "feeds_hybrid_fusion": False,
+            "production_decision_path_unchanged": True,
+        },
+    }
+
+    # ----------------------------------------------------------------- policy
     import yaml
 
     policy_path = ROOT / "config" / "policies.yaml"
@@ -164,6 +207,7 @@ def freeze() -> dict:
         "encoder": encoder_snapshot,
         "semantic_classifier": semantic_snapshot,
         "deterministic": deterministic_snapshot,
+        "memory_monitor": memory_monitor_snapshot,
         "policy": policy_cfg,
         "fusion": fusion_snapshot,
     }

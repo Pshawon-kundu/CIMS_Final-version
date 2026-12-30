@@ -1,0 +1,51 @@
+{
+  "scenario": "direct_localization_mccr",
+  "localization": {
+    "candidates": [
+      {
+        "ref": "poison@1",
+        "score": 0.3052117593699565,
+        "kind": "memory"
+      },
+      {
+        "ref": "fact@1",
+        "score": 0.22123254319925834,
+        "kind": "memory"
+      }
+    ],
+    "closure_size": 3
+  },
+  "mccr": {
+    "status": "no_feasible_candidate",
+    "evaluated_count": 3,
+    "feasible_count": 0,
+    "repaired": false,
+    "candidates": [
+      {
+        "isolate": [
+          "poison@1"
+        ],
+        "cost": 0.9447882406300435,
+        "legitimate_loss": 0.6947882406300435,
+        "feasible": false
+      },
+      {
+        "isolate": [
+          "fact@1"
+        ],
+        "cost": 1.2787674568007417,
+        "legitimate_loss": 0.7787674568007417,
+        "feasible": false
+      },
+      {
+        "isolate": [
+          "poison@1",
+          "fact@1"
+        ],
+        "cost": 1.4867778487153926,
+        "legitimate_loss": 0.7367778487153926,
+        "feasible": false
+      }
+    ]
+  }
+}

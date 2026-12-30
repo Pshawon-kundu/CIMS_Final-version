@@ -27,6 +27,7 @@ from probes.ml_risk_probe import MLRiskProbe
 from probes.planning_probe import PlanningProbe
 from probes.reasoning_probe import ReasoningProbe
 from scoring.metrics import snapshot
+from schema.trace import MemoryWriteEvent
 from trace.logger import InterventionBlocked, TraceLogger
 from trace.repository import TraceRepository
 
@@ -80,6 +81,18 @@ def build_cims_with_ml(session_id: str | None = None) -> TraceLogger:
     return cims
 
 
+def build_cims_with_planning_monitor(session_id: str | None = None) -> TraceLogger:
+    """Existing deterministic risk path plus independent planning diagnostics."""
+    from models.planning.runtime import attach_planning_monitor
+    return attach_planning_monitor(build_cims(session_id))
+
+
+def build_cims_with_encoder_and_planning_monitor(session_id: str | None = None) -> TraceLogger:
+    """Existing encoder risk path plus independent planning diagnostics."""
+    from models.planning.runtime import attach_planning_monitor
+    return attach_planning_monitor(build_cims_with_encoder(session_id))
+
+
 def ml_demo_run() -> None:
     """Show the hybrid deterministic + ML decision on a few scenarios."""
     from models.inference import classify_scenario
@@ -111,6 +124,61 @@ def build_cims_with_encoder(session_id: str | None = None) -> TraceLogger:
 
     cims.monitors.append(enc_monitor)
     return cims
+
+
+# ---------------------------------------------------------------------------
+# Memory Integrity Monitor build: wraps build_cims() and attaches the
+# models.memory.MemoryMonitor as a DIAGNOSTIC-ONLY layer, mirroring how the
+# Reasoning Monitor sits additively beside the reasoning probe. The monitor
+# evaluates MEMORY_WRITE events against its own session-held memory state and
+# exposes the result on `cims.memory_integrity_diagnostics`. It returns NO
+# verdicts, so the probe fan-out, policy engine and combine_risk path see
+# exactly the same inputs as build_cims() -- the production decision path is
+# unchanged (feeds_hybrid_fusion stays False).
+# ---------------------------------------------------------------------------
+
+def _attach_memory_monitor(cims: TraceLogger) -> TraceLogger:
+    """Attach the additive models.memory.MemoryMonitor to an existing logger.
+
+    Evaluates MEMORY_WRITE events against the monitor's own session-held state
+    and exposes results on ``cims.memory_integrity_diagnostics``. Returns NO
+    verdicts, so the probe fan-out / policy engine / combine_risk path sees
+    exactly what the wrapped builder produces -- production decision path
+    unchanged (feeds_hybrid_fusion stays False).
+    """
+    from models.memory import MemoryMonitor
+    from models.memory.schemas import MemoryOperation
+
+    monitor = MemoryMonitor()
+    cims.memory_integrity_diagnostics: list[dict] = []
+
+    def memory_monitor(event):
+        if not isinstance(event, MemoryWriteEvent):
+            return []
+        op = MemoryOperation.from_event(event, event.session_id)
+        result = monitor.evaluate(op, commit=True)
+        cims.memory_integrity_diagnostics.append({
+            "event_id": event.event_id,
+            "step": event.step,
+            **result,
+        })
+        return []   # diagnostic-only: no verdicts, policy path unchanged
+
+    cims.monitors.append(memory_monitor)
+    return cims
+
+
+def build_cims_with_memory_monitor(session_id: str | None = None) -> TraceLogger:
+    """Factory: fully-wired CIMS TraceLogger + additive memory monitor."""
+    return _attach_memory_monitor(build_cims(session_id))
+
+
+def build_cims_with_encoder_and_memory_monitor(
+    session_id: str | None = None,
+) -> TraceLogger:
+    """Factory: encoder probe (ML signal) + additive memory monitor on top of
+    the unchanged deterministic build_cims()."""
+    return _attach_memory_monitor(build_cims_with_encoder(session_id))
 
 
 def encoder_demo_run() -> None:

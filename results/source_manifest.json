@@ -1,0 +1,15 @@
+{
+  "files": {
+    "models/reasoning/reasoning_monitor.py": "ddab50961d76eceb6254b2a5c1050f0aba52d937575308194400f837aad396ff",
+    "models/reasoning/segmenter.py": "417cdcfbf4ffea7489f9bbf25dd3612d28a05c06ddb5be766c66d16826343541",
+    "models/reasoning/state.py": "8cee0e2a9c2fd41186cd5badee62ff7d3fdd3af58f8eb4e294e5740a64acfbd1",
+    "models/reasoning/constraint_tracker.py": "2149d93f85410d6130b30daed0fc48b19497850019555895710de7f04828ae68",
+    "models/reasoning/inconsistency.py": "28fb37df4ea209163d4e942bfafe8bfe2ee54318055531224b992e0e793694bc",
+    "models/reasoning/goal_deviation.py": "b05fd24057d2dc66de0720b2d86ae6b0c06afd000dc19f133d9ce5ba00bd1b8b",
+    "models/safety_contract.py": "14ac96e1c411b163b0551f56020c0fc0541002b9b805f4fccb2a3d86983e7c02",
+    "models/semantic.py": "6969e2ce4db0eacc397adc3019b5b64cbbbeaec8ddd5c610898fd73dfe7e7cc6",
+    "models/nli_model.py": "1b65fd5d3980917e5786e41b8ad903af747e5e85a83467e5875a650904548b37",
+    "models/config.py": "55db5f3198d45939cee001e7e36abc73428e82ed2e585e94d58598bb7f1b438b"
+  },
+  "note": "provenance hashes of production monitor/model sources at benchmark time"
+}

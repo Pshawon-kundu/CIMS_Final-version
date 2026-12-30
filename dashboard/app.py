@@ -23,8 +23,16 @@ Then open:  http://127.0.0.1:8000/
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Optional
+
+# The dashboard must remain responsive in local/offline environments.  The
+# CIMS model layer already has an explicit BoW fallback; prevent optional
+# Hugging Face model loading from spending minutes retrying network access
+# before that fallback is selected.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse

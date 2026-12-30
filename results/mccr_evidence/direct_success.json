@@ -1,0 +1,31 @@
+{
+  "scenario": "direct_mccr_success",
+  "mccr_status": "no_feasible_candidate",
+  "evaluated": 3,
+  "feasible": 0,
+  "repaired": false,
+  "candidates": [
+    {
+      "isolate": [
+        "poison@1"
+      ],
+      "cost": 0.8317206712216182,
+      "feasible": false
+    },
+    {
+      "isolate": [
+        "report_path@1"
+      ],
+      "cost": 1.2405860186485747,
+      "feasible": false
+    },
+    {
+      "isolate": [
+        "poison@1",
+        "report_path@1"
+      ],
+      "cost": 1.4111533449350966,
+      "feasible": false
+    }
+  ]
+}

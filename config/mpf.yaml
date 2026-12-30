@@ -1,0 +1,54 @@
+# CIMS Malicious Propagation Firewall (MPF) runtime configuration
+# ---------------------------------------------------------------
+# All budgets are hard bounds. Recovery never runs unbounded (invariant I-8).
+# Mode may be overridden at runtime: MPFRuntime(mode=...) or MPFConfig.from_dict({"mode": ...}).
+
+mode: online
+fail_closed: true
+
+storage_path: data/mpf.db
+
+# --- provenance ---
+max_traversal_depth: 16
+max_traversal_nodes: 512
+max_active_context: 32
+record_semantic_edges: true
+
+# --- causal contamination localization ---
+max_candidates: 8
+counterfactual_enabled: true
+counterfactual_max: 4
+counterfactual_timeout_s: 10.0
+semantic_cache_size: 2048
+candidate_memory_min_rank: 0.0
+
+# --- MCCR (Minimal Causal Contamination Repair) ---
+max_subset_size: 3
+max_replay_attempts: 6
+recovery_timeout_s: 30.0
+preservation_weight: 1.0
+recovery_cost_weight: 0.25
+risk_acceptance_threshold: 0.5
+beam_width: 4
+require_authorization_on_replay: true
+
+# --- independent pre-action authorization (default-deny) ---
+authorization_policy_path: config/authorization.yaml
+authorization_ttl_s: 300.0
+recheck_before_execute: true
+
+# --- LLM provider for sandbox regeneration (offline mode refuses 'online') ---
+llm_provider: mock
+local_llm_base_url: http://localhost:11434/v1
+local_llm_model: llama3.2
+online_llm_base_url: https://api.openai.com/v1
+online_llm_model: gpt-4o-mini
+online_api_key_env: OPENAI_API_KEY
+llm_timeout_s: 20.0
+offline_refuses_online_provider: true
+
+# --- sandbox replay ---
+sandbox_replay_timeout_s: 15.0
+sandbox_max_attempts: 6
+
+audit_label: offline_audit

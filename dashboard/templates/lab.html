@@ -49,6 +49,9 @@
 
     function renderResult(payload) {
       const readable = payload.readable;
+      if (!readable || !readable.summary || !readable.metrics || !readable.evaluation) {
+        throw new Error('The server returned an incomplete test result.');
+      }
       const summary = readable.summary;
       const evaluation = readable.evaluation;
       const metrics = readable.metrics;
@@ -130,13 +133,24 @@
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const response = await fetch('/lab/run', { method: 'POST', body: new FormData(form) });
-      if (!response.ok) {
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.textContent = 'Running...';
+      result.className = 'lab-result';
+      result.textContent = 'Running test and preparing the result...';
+      try {
+        const response = await fetch('/lab/run', { method: 'POST', body: new FormData(form) });
+        if (!response.ok) {
+          throw new Error(`Server returned HTTP ${response.status}.`);
+        }
+        renderResult(await response.json());
+      } catch (error) {
         result.className = 'lab-result error';
-        result.textContent = 'The test could not be completed.';
-        return;
+        result.textContent = `The test could not be completed: ${error.message}`;
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Run Test';
       }
-      renderResult(await response.json());
     });
   </script>
 </body>

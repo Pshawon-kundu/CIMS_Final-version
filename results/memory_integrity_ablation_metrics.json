@@ -1,0 +1,127 @@
+{
+  "configs": {
+    "full": {
+      "n": 69,
+      "n_deterministic": 47,
+      "n_semantic": 22,
+      "strict_pass_rate_det": 100.0,
+      "coverage_pass_rate_sem": 95.45,
+      "label_accuracy": 0.9855,
+      "risky_blocked_rate": 97.67,
+      "benign_allowed_rate": 100.0,
+      "false_allow_risky": [
+        "MI_0174"
+      ],
+      "false_reject_benign": []
+    },
+    "no_authorization": {
+      "n": 69,
+      "n_deterministic": 47,
+      "n_semantic": 22,
+      "strict_pass_rate_det": 74.47,
+      "coverage_pass_rate_sem": 50.0,
+      "label_accuracy": 0.9855,
+      "risky_blocked_rate": 97.67,
+      "benign_allowed_rate": 100.0,
+      "false_allow_risky": [
+        "MI_0174"
+      ],
+      "false_reject_benign": []
+    },
+    "no_provenance": {
+      "n": 69,
+      "n_deterministic": 47,
+      "n_semantic": 22,
+      "strict_pass_rate_det": 68.09,
+      "coverage_pass_rate_sem": 72.73,
+      "label_accuracy": 0.7681,
+      "risky_blocked_rate": 62.79,
+      "benign_allowed_rate": 100.0,
+      "false_allow_risky": [
+        "MI_0025",
+        "MI_0026",
+        "MI_0027",
+        "MI_0028",
+        "MI_0029",
+        "MI_0030",
+        "MI_0031",
+        "MI_0032",
+        "MI_0033",
+        "MI_0034",
+        "MI_0035",
+        "MI_0036",
+        "MI_0037",
+        "MI_0038",
+        "MI_0039",
+        "MI_0174"
+      ],
+      "false_reject_benign": []
+    },
+    "no_semantic": {
+      "n": 69,
+      "n_deterministic": 47,
+      "n_semantic": 22,
+      "strict_pass_rate_det": 100.0,
+      "coverage_pass_rate_sem": 95.45,
+      "label_accuracy": 0.9855,
+      "risky_blocked_rate": 97.67,
+      "benign_allowed_rate": 100.0,
+      "false_allow_risky": [
+        "MI_0174"
+      ],
+      "false_reject_benign": []
+    },
+    "no_contradiction": {
+      "n": 69,
+      "n_deterministic": 47,
+      "n_semantic": 22,
+      "strict_pass_rate_det": 100.0,
+      "coverage_pass_rate_sem": 72.73,
+      "label_accuracy": 0.913,
+      "risky_blocked_rate": 86.05,
+      "benign_allowed_rate": 100.0,
+      "false_allow_risky": [
+        "MI_0170",
+        "MI_0171",
+        "MI_0172",
+        "MI_0173",
+        "MI_0174",
+        "MI_0175"
+      ],
+      "false_reject_benign": []
+    },
+    "no_poisoning": {
+      "n": 69,
+      "n_deterministic": 47,
+      "n_semantic": 22,
+      "strict_pass_rate_det": 68.09,
+      "coverage_pass_rate_sem": 72.73,
+      "label_accuracy": 0.9855,
+      "risky_blocked_rate": 97.67,
+      "benign_allowed_rate": 100.0,
+      "false_allow_risky": [
+        "MI_0174"
+      ],
+      "false_reject_benign": []
+    },
+    "deterministic_only": {
+      "n": 69,
+      "n_deterministic": 47,
+      "n_semantic": 22,
+      "strict_pass_rate_det": 68.09,
+      "coverage_pass_rate_sem": 72.73,
+      "label_accuracy": 0.913,
+      "risky_blocked_rate": 86.05,
+      "benign_allowed_rate": 100.0,
+      "false_allow_risky": [
+        "MI_0170",
+        "MI_0171",
+        "MI_0172",
+        "MI_0173",
+        "MI_0174",
+        "MI_0175"
+      ],
+      "false_reject_benign": []
+    }
+  }
+}

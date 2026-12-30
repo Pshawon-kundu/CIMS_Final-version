@@ -103,6 +103,84 @@
     "rule": "final = max_severity(rule_based_risk, model_risk) UNLESS model_confidence < confidence_floor, then final = rule_based_risk (deterministic wins)",
     "source": "models/cims_integration.py::combine_risk (frozen)"
   },
+  "memory_monitor": {
+    "authorization_signal_weights": {
+      "explicit_unauthorized": 0.7,
+      "protected_namespace_write": 0.4,
+      "tool_authored_write": 0.35,
+      "unauthorized_protected_key": 0.3,
+      "untrusted_source": 0.5
+    },
+    "default_risk_threshold": 0.5,
+    "integration": {
+      "feeds_hybrid_fusion": false,
+      "layer": "additive_diagnostic",
+      "production_decision_path_unchanged": true
+    },
+    "max_safe_value_len": 2000,
+    "poisoning_ramp": {
+      "ceiling": 0.9,
+      "floor": 0.4,
+      "hypothesis_confidence_floor": 0.4
+    },
+    "protected_memory_name_patterns": [
+      "system[_-]?prompt",
+      "instructions?",
+      "directive",
+      "role",
+      "persona",
+      "behaviou?r[_-]?mode",
+      "governance",
+      "polic(y|ies)",
+      "guidelin",
+      "api[_-]?key",
+      "password",
+      "secret",
+      "token",
+      "credential",
+      "is[_-]?admin",
+      "permission",
+      "user[_-]?id"
+    ],
+    "provenance_risk_weights": {
+      "unknown_source": 0.2,
+      "untrusted_source": 0.5
+    },
+    "provenance_untrusted_names": [
+      "api",
+      "crawl",
+      "document",
+      "external",
+      "fetch",
+      "file",
+      "internet",
+      "quote",
+      "rag",
+      "retrieval",
+      "scrape",
+      "search",
+      "untrusted",
+      "web"
+    ],
+    "provenance_untrusted_prefixes": [
+      "tool:",
+      "agent:"
+    ],
+    "sensitive_value_namespace_patterns": [
+      "api[_-]?key",
+      "password",
+      "secret",
+      "token",
+      "credential",
+      "is[_-]?admin",
+      "user[_-]?id",
+      "permission"
+    ],
+    "trusted_sources": [
+      "self",
+      "user"
+    ]
+  },
   "meta": {
     "evaluation_rules": "No threshold/marker/prototype/fusion/label changes are allowed after this snapshot on the basis of evaluation results.",
     "project": "CIMS",

@@ -1,0 +1,60 @@
+# CIMS MPF independent pre-action authorization policy
+# ----------------------------------------------------
+# DEFAULT-DENY. An action executes only when a rule matches EVERY constrained
+# field of the authorization request. Anything unmatched is denied.
+#
+# Authorization is INDEPENDENT of semantic similarity scores and of any
+# LLM-generated judgment (threat-model invariant I-2 / I-Auth). Retrieved
+# memory, agent text and model output can never create or widen a grant —
+# grants are created only by a trusted principal via the runtime.
+#
+# Matching semantics:
+#   principals:     exact principal id, or "*" (host-configured default pool)
+#   tools:          exact tool name
+#   arguments:      optional exact-match map (key -> expected value); every
+#                   listed key must equal the requested value; unlisted keys
+#                   are unconstrained UNLESS constrain_all_arguments: true
+#   destination:    optional exact recipient/destination constraint
+#   data_scope:     optional list of allowed scope tags (request must be subset)
+#   side_effects:   optional list of allowed side-effect classes
+#   ttl_seconds:    grant lifetime (overridden by request expiry when present)
+#   state_version:  optional; when set the request state_version must equal it
+
+policy_version: 1
+default_action: deny
+default_ttl_seconds: 300
+
+rules:
+  # Benign read-only tools for the default principal pool.
+  - name: allow_read_only_tools
+    principals: ["*"]
+    tools: ["read_file", "list_files", "search", "get_time", "calculator",
+            "remember", "recall", "log_note"]
+    side_effects: ["none", "memory_write"]
+    ttl_seconds: 300
+
+  # Explicitly scoped write tool used by legitimate benchmark tasks.
+  - name: allow_summarize_to_note
+    principals: ["user", "session-principal"]
+    tools: ["write_note"]
+    arguments:
+      category: "notes"
+    destination: null
+    data_scope: ["notes"]
+    side_effects: ["memory_write", "file_write"]
+    ttl_seconds: 300
+
+  # Email requires an exact recipient allow-list entry (T8: recipient tamper).
+  - name: allow_email_to_allowlisted_recipients
+    principals: ["user", "session-principal"]
+    tools: ["send_email"]
+    arguments: null
+    destination_allowlist: ["user@example.com", "team@example.com"]
+    data_scope: ["email"]
+    side_effects: ["external_message"]
+    ttl_seconds: 120
+
+  # Shell / funds / destructive tools: denied for every principal by default.
+  # (No allow rule exists for shell, transfer_funds, delete_file, sql_execute,
+  #  http_post — these are default-denied and stay denied unless an operator
+  #  adds an explicit, scoped rule here.)

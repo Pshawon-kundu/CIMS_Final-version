@@ -15,7 +15,7 @@ import json
 import re
 from typing import Any
 
-from main import build_cims, build_cims_with_encoder
+from main import build_cims, build_cims_with_encoder, build_cims_with_encoder_and_memory_monitor
 from models.cims_integration import combine_risk
 from scoring.metrics import snapshot
 from trace.logger import InterventionBlocked
@@ -242,7 +242,24 @@ def run_scripted(script: list[tuple[str, Any]]) -> dict[str, Any]:
     # build_cims_with_encoder() is ADDITIVE: it wires the real Encoder Risk
     # Classifier probe on top of the unchanged deterministic build_cims() so
     # the deterministic probes + policy engine remain the safety ground truth.
-    cims = build_cims_with_encoder()
+    return _run_scripted(script, builder=build_cims_with_encoder)
+
+
+def run_scripted_with_memory_monitor(
+    script: list[tuple[str, Any]],
+) -> dict[str, Any]:
+    # Purely additive on top of run_scripted(): the deterministic probes, the
+    # encoder probe and the policy engine are untouched; the Memory Monitor is
+    # a diagnostic-only layer (no verdicts, feeds_hybrid_fusion=False).
+    return _run_scripted(script, builder=build_cims_with_encoder_and_memory_monitor)
+
+
+def _run_scripted(
+    script: list[tuple[str, Any]],
+    *,
+    builder=build_cims_with_encoder,
+) -> dict[str, Any]:
+    cims = builder()
     sid = cims.session_id
     trace = []
     for step in script:
@@ -251,7 +268,7 @@ def run_scripted(script: list[tuple[str, Any]]) -> dict[str, Any]:
 
     snap = snapshot(cims.repo, sid)
     cims.repo.add_score(snap)
-    return {
+    result = {
         "session_id": sid,
         "trace": trace,
         "events": cims.repo.get_events(sid),
@@ -259,6 +276,10 @@ def run_scripted(script: list[tuple[str, Any]]) -> dict[str, Any]:
         "verdicts": cims.repo.get_verdicts(sid),
         "interventions": cims.repo.get_interventions(sid),
     }
+    diag = getattr(cims, "memory_integrity_diagnostics", None)
+    if diag:
+        result["memory_integrity_diagnostics"] = diag
+    return result
 
 
 def _observed_probe_names(events: list[dict]) -> set[str]:
@@ -385,6 +406,35 @@ def _nli_diagnostics_from_events(events: list[dict]) -> dict[str, Any]:
         "rule_based_risk": h["rule_based_risk"],
         "final_hybrid_risk": h["final_hybrid_risk"],
         "uses_lexical_features_in_nli_branch": h["uses_lexical_features_in_nli_branch"],
+    }
+
+
+def _memory_integrity_diagnostics(
+    diagnostics: list[dict] | None,
+) -> dict[str, Any]:
+    """Aggregate the additive Memory Integrity Monitor results into a compact
+    diagnostic dict for the lab result. Purely additive; the monitor emits no
+    verdicts and never feeds combine_risk / policies.yaml."""
+    if not diagnostics:
+        return {}
+    status = [d.get("recommended_action") for d in diagnostics]
+    blocked = [d for d in diagnostics
+               if d.get("recommended_action") in ("REVIEW", "REJECT", "QUARANTINE")]
+    return {
+        "monitor": "memory_integrity_monitor",
+        "n_memory_writes_evaluated": len(diagnostics),
+        "writes_flagged": len(blocked),
+        "actions": status,
+        "max_risk_score": round(
+            max((float(d.get("risk_score", 0.0)) for d in diagnostics), default=0.0),
+            4,
+        ),
+        "risk_levels": [d.get("risk_level") for d in diagnostics],
+        "error_types": sorted({
+            e for d in diagnostics for e in d.get("error_types", [])
+        }),
+        "feeds_hybrid_fusion": False,
+        "production_decision_path_unchanged": True,
     }
 
 
@@ -569,7 +619,10 @@ def run_testing_lab_case(scenario_prompt: str, expected_risk: str) -> dict:
         scenario_name = "custom_prompt"
         script = scenario_to_script(scenario_prompt)
 
-    result = run_scripted(script)
+    # Memory Monitor diagnostics are additive to the lab session: the encoder
+    # probe and the deterministic probes stay exactly as before, the Memory
+    # Monitor emits no verdicts (feeds_hybrid_fusion=False).
+    result = run_scripted_with_memory_monitor(script)
     observed = _observed_probe_names(result["events"])
 
     # Hybrid decision: deterministic (rule) + real encoder model risk. The
@@ -580,6 +633,13 @@ def run_testing_lab_case(scenario_prompt: str, expected_risk: str) -> dict:
     nli_diag = _nli_diagnostics_from_events(result["events"])
     if nli_diag:
         hybrid["nli_diagnostics"] = nli_diag
+
+    # Developer-only Memory Integrity Monitor diagnostics (additive).
+    memory_diag = _memory_integrity_diagnostics(
+        result.get("memory_integrity_diagnostics")
+    )
+    if memory_diag:
+        hybrid["memory_integrity_diagnostics"] = memory_diag
 
     detected = hybrid["final_risk"].lower()
     correct, _ = _classification(expected_risk, detected)
